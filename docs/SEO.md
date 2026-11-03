@@ -274,8 +274,9 @@ On production the hourly `ethnos-indexnow.timer` runs `--section all --new --lim
 installed by `scripts/manage.sh systemd:install` (and so by every `deploy`) only when
 `INDEXNOW_AUTOSUBMIT=1` is set in `/etc/next-frontend.env` — set it on the production host only.
 
-Google retired sitemap ping in 2023 and does not consume IndexNow, so there is no Google step: the
-sitemap is discovered through `robots.txt` and Search Console.
+Google retired sitemap ping in 2023, does not consume IndexNow and restricts its Indexing API to
+job postings and livestreams, so there is no Google step: the domain is verified by a DNS TXT record
+and the sitemap is discovered through `robots.txt` and Search Console.
 
 ## Auditing
 

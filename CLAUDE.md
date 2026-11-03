@@ -126,6 +126,8 @@ The contract is the live OpenAPI spec, `http://127.0.0.1:1211/docs.json` (Swagge
 
 `docs/SEO.md` is the contract and `scripts/manage.sh seo audit` its acceptance test. In short: `SITE_ORIGIN` is the only origin literal; canonical and hreflang come from `buildPageMetadata`; search results, global search, lists, maintenance and `/doi/*` are noindex, and robots.txt disallows the search surfaces; Highwire `citation_*` tags only on works; JSON-LD only through `JsonLd.tsx`; `/sitemap.xml` indexes `pages`, `recent`, `works`, `venues` and `persons`, one canonical URL per resource, `lastmod` only when true; each section publishes at most 50,000 URLs; `seo lists` writes the curated lists in `public/xml-list/` (venues by `total_score`, persons by h-index then citations, works a random draw among those cited at least 10 times), and they are committed; legacy redirects in `(redirects)/` are single-hop 308s.
 
+Nothing in the app calls Google. Google takes neither IndexNow nor sitemap pings, and its Indexing API serves only job postings and livestreams, so it must not be used here. The domain is verified by a `google-site-verification` DNS TXT record (operator-side, like Cloudflare). The sitemap reaches Google through robots.txt and Search Console, and indexing is diagnosed in Search Console's Page indexing and Crawl stats reports.
+
 ## Production
 
 ```
