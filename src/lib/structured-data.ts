@@ -3,7 +3,6 @@ import {
   SITE_LOGO_PATH,
   SITE_NAME,
   SITE_ORIGIN,
-  SITE_PUBLISHER,
   SITE_REPOSITORY,
   absoluteUrl,
   localeUrl
@@ -54,8 +53,7 @@ export function buildOrganizationNode(): JsonLdNode {
   return {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
-    name: SITE_PUBLISHER,
-    alternateName: SITE_NAME,
+    name: SITE_NAME,
     url: SITE_ORIGIN,
     logo: {
       '@type': 'ImageObject',

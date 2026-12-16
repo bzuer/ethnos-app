@@ -3,7 +3,7 @@ import { localizedPath } from '@/i18n/paths';
 
 export const SITE_ORIGIN = 'https://ethnos.app';
 export const SITE_NAME = 'Ethnos Bibliography';
-export const SITE_PUBLISHER = 'Ethnos Research Lab';
+export const SITE_WORDMARK = 'ETHNOS_APP';
 export const CONTACT_EMAIL = 'contact@ethnos.app';
 export const SITE_REPOSITORY = 'https://github.com/bzuer/ethnos-app';
 export const API_REPOSITORY = 'https://github.com/bzuer/ethnos-api';

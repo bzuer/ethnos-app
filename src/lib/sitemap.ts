@@ -4,7 +4,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { defaultLocale, locales } from '@/i18n/config';
-import { listDocPages, type LegalDocumentName } from './docs';
+import { listDocPages } from './docs';
 import { listRecentlyAddedWorks } from './endpoints';
 import { localeUrl } from './site';
 
@@ -62,10 +62,10 @@ const STATIC_PAGES: Array<{ path: string; changeFrequency: ChangeFrequency; prio
   { path: '/venues', changeFrequency: 'weekly', priority: 0.8 }
 ];
 
-const LEGAL_PAGES: LegalDocumentName[] = ['privacy', 'terms'];
-
-const TRAILING_PAGES: Array<{ path: string; changeFrequency: ChangeFrequency; priority: number }> = [
-  { path: '/license', changeFrequency: 'yearly', priority: 0.2 }
+const LEGAL_PAGES: Array<{ path: string; sources: SourceFile[] }> = [
+  { path: '/privacy', sources: locales.map((locale) => docSource(`legal/privacy.${locale}.md`)) },
+  { path: '/terms', sources: locales.map((locale) => docSource(`legal/terms.${locale}.md`)) },
+  { path: '/license', sources: [{ tracked: 'LICENSE', absolute: path.join(process.cwd(), 'LICENSE') }] }
 ];
 
 const staticCache = new Map<SitemapSection, Promise<SitemapSectionData>>();
@@ -149,14 +149,14 @@ async function buildPagesSection(): Promise<SitemapSectionData> {
     }))
   );
   const legalEntries = await Promise.all(
-    LEGAL_PAGES.map(async (name) => ({
-      path: `/${name}`,
-      lastModified: newestDate(await Promise.all(locales.map((locale) => resolveSourceDate(docSource(`legal/${name}.${locale}.md`))))),
+    LEGAL_PAGES.map(async (page) => ({
+      path: page.path,
+      lastModified: newestDate(await Promise.all(page.sources.map(resolveSourceDate))),
       changeFrequency: 'yearly' as ChangeFrequency,
       priority: 0.2
     }))
   );
-  const entries: SitemapEntry[] = [...STATIC_PAGES, ...docEntries, ...legalEntries, ...TRAILING_PAGES];
+  const entries: SitemapEntry[] = [...STATIC_PAGES, ...docEntries, ...legalEntries];
   return { entries, lastModified: newestDate(entries.map((entry) => entry.lastModified)) };
 }
 

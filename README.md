@@ -1,11 +1,12 @@
-# Ethnos App Frontend
+# Ethnos Bibliography — frontend
 
 [![DOI](https://zenodo.org/badge/1050037172.svg)](https://doi.org/10.5281/zenodo.17050053)
 
-Next.js 16 frontend of [ethnos.app](https://ethnos.app), a bibliographic discovery tool for
-anthropology and sociology in English, Portuguese and Spanish. It renders the records of the Ethnos
-API (`127.0.0.1:1211`) as plain, structured pages: works, persons, venues, institutions and
-subjects, with search, a personal reading list and citation exports (JSON, BibTeX, RIS, APA).
+Next.js 16 frontend of Ethnos Bibliography ([ethnos.app](https://ethnos.app)), a bibliographic
+discovery tool for anthropology and sociology in English, Portuguese and Spanish. It renders the
+records of the Ethnos API (`127.0.0.1:1211`) as plain, structured pages: works, persons, venues,
+institutions and subjects, with search, a personal reading list and citation exports (JSON,
+BibTeX, RIS, APA).
 
 ## Running
 
@@ -23,4 +24,9 @@ subjects, with search, a personal reading list and citation exports (JSON, BibTe
   `src/lib/` — API access, adapters and export formats; `messages/` — UI strings.
 - `public/css/styles.css` — the single stylesheet.
 - `config/nginx.conf`, `scripts/` — deployment.
-- `docs/SEO.md` — indexability contract; `CLAUDE.md` — architecture and conventions.
+- `docs/SEO.md` — indexability contract; `docs/legal/` — privacy notice and terms of use;
+  `CLAUDE.md` — architecture and conventions.
+
+## License
+
+MIT, © Bruno Cruz — see [LICENSE](LICENSE).

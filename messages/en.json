@@ -17,13 +17,12 @@
       "es": "Español"
     },
     "footer": {
-      "project": "Ethnos_APP",
       "openSource": "Open Source Project",
       "privacy": "Privacy and Cookies",
       "terms": "Terms of Use",
       "contact": "Contact",
       "license": "MIT License",
-      "frontendVersion": "Frontend v2.0.0",
+      "frontendVersion": "Frontend v{version}",
       "apiDocs": "API Documentation",
       "apiSource": "API Source Code",
       "frontendSource": "Frontend Source Code",
@@ -420,12 +419,12 @@
   "metadata": {
     "subjectsDetail": {
       "title": "Subject",
-      "description": "Subject record in the Ethnos bibliography listing the anthropology and sociology works classified under it, the latest additions first.",
+      "description": "Subject record in Ethnos Bibliography listing the anthropology and sociology works classified under it, the latest additions first.",
       "keywords": "subject, keyword, works, classification, anthropology, sociology, Ethnos"
     },
     "institutionsDetail": {
       "title": "Institution Details",
-      "description": "Institution profile in the Ethnos bibliography with its works, most cited and earliest publications, funded research and citation exports.",
+      "description": "Institution profile in Ethnos Bibliography with its works, most cited and earliest publications, funded research and citation exports.",
       "keywords": "institution profile, ROR, OpenAlex, research output, anthropology, sociology"
     },
     "home": {
@@ -435,7 +434,7 @@
     },
     "search": {
       "title": "Search",
-      "description": "Advanced search across the Ethnos bibliography: filter anthropology and sociology works by title, author, journal, subject, year, type and language.",
+      "description": "Advanced search across Ethnos Bibliography: filter anthropology and sociology works by title, author, journal, subject, year, type and language.",
       "keywords": "advanced search, anthropology, sociology, scholarly query, Ethnos"
     },
     "results": {
@@ -450,12 +449,12 @@
     },
     "venuesDetail": {
       "title": "Journal Details",
-      "description": "Journal profile in the Ethnos bibliography with SJR, SNIP and CiteScore metrics, identifiers, editorial description, subjects and indexed works.",
+      "description": "Journal profile in Ethnos Bibliography with SJR, SNIP and CiteScore metrics, identifiers, editorial description, subjects and indexed works.",
       "keywords": "journal metrics, SJR, SNIP, CiteScore, anthropology, sociology"
     },
     "works": {
       "title": "Works",
-      "description": "Catalog of works indexed in the Ethnos bibliography for anthropology and sociology, with abstracts, citations, references and export tools.",
+      "description": "Catalog of works indexed in Ethnos Bibliography for anthropology and sociology, with abstracts, citations, references and export tools.",
       "keywords": "works, anthropology, sociology, bibliographic catalog, Ethnos"
     },
     "workDetail": {
@@ -465,12 +464,12 @@
     },
     "searchResults": {
       "title": "Search Results",
-      "description": "Search results from the Ethnos bibliography: anthropology and sociology works with metadata, active filters, result counts and pagination.",
+      "description": "Search results from Ethnos Bibliography: anthropology and sociology works with metadata, active filters, result counts and pagination.",
       "keywords": "search results, anthropology, sociology, bibliographic research"
     },
     "searchGlobal": {
       "title": "Global Search",
-      "description": "Unified search over the Ethnos bibliography that returns works, with the related authors of the query offered as a way to refine it.",
+      "description": "Unified search over Ethnos Bibliography that returns works, with the related authors of the query offered as a way to refine it.",
       "keywords": "global search, works, authors, bibliographic research"
     },
     "lists": {
@@ -480,7 +479,7 @@
     },
     "persons": {
       "title": "Person Details",
-      "description": "Researcher record in the Ethnos bibliography with ORCID and Lattes identifiers, affiliation, publications, subject expertise and citation exports.",
+      "description": "Researcher record in Ethnos Bibliography with ORCID and Lattes identifiers, affiliation, publications, subject expertise and citation exports.",
       "keywords": "academic profile, author, anthropology, sociology, ORCID, Lattes"
     },
     "license": {

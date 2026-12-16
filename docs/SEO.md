@@ -24,8 +24,8 @@ All four crawler surfaces bypass the locale middleware through `shouldBypassIntl
 
 ## Origin and URL construction
 
-`src/lib/site.ts` is the single source of truth for the public origin, the site name, the
-publisher, the social image and the theme colors. Nothing else may hardcode `https://ethnos.app`.
+`src/lib/site.ts` is the single source of truth for the public origin, the site name (also the
+publisher and the JSON-LD `Organization`), the social image and the theme colors. Nothing else may hardcode `https://ethnos.app`.
 
 - `absoluteUrl(path)` — origin + path.
 - `localeUrl(locale, path)` — origin + locale-prefixed path, the canonical form of every page URL.
@@ -152,7 +152,7 @@ file holds up to 50,000 resources.
 
 | Section | Contents | Source | `<lastmod>` |
 |---------|----------|--------|-------------|
-| `pages` | `/`, `/search`, `/venues`, the published documentation tree, `/privacy`, `/terms`, `/license` | `STATIC_PAGES` + `listDocPages()` + `LEGAL_PAGES` in `src/lib/sitemap.ts` | documentation and legal pages: git commit date of the newest source |
+| `pages` | `/`, `/search`, `/venues`, the published documentation tree, `/privacy`, `/terms`, `/license` | `STATIC_PAGES` + `listDocPages()` + `LEGAL_PAGES` in `src/lib/sitemap.ts` | documentation and legal pages: git commit date of the newest source (`docs/…`, `LICENSE`) |
 | `recent` | every work added in the last 90 days, newest first, up to 50,000 works | `listRecentlyAddedWorks` → `/works?sort_by=id&sort_order=DESC` | the work's `added_to_database` |
 | `works` | 50,000 random works among those cited at least 10 times | `public/xml-list/top_works.xml` | none |
 | `venues` | the 50,000 best venues by `total_score` | `public/xml-list/top_venues.xml` | none |

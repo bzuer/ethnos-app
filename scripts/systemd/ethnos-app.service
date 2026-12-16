@@ -1,5 +1,5 @@
 [Unit]
-Description=Ethnos App
+Description=Ethnos Bibliography frontend
 After=network-online.target nginx.service
 Wants=network-online.target
 

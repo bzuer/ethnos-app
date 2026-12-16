@@ -27,13 +27,14 @@ import {
   CONTACT_EMAIL,
   SITE_NAME,
   SITE_ORIGIN,
-  SITE_PUBLISHER,
   SITE_REPOSITORY,
   SITE_THEME_COLOR,
   SITE_THEME_COLOR_DARK,
+  SITE_WORDMARK,
   localeUrl
 } from '@/lib/site';
 import { buildSiteGraph } from '@/lib/structured-data';
+import packageJson from '../../../../package.json';
 
 type NavLinks = {
   home: string;
@@ -43,7 +44,6 @@ type NavLinks = {
 };
 
 type FooterStrings = {
-  project: string;
   openSource: string;
   privacy: string;
   terms: string;
@@ -88,9 +88,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     keywords: toKeywordList(t('keywords')),
     applicationName: SITE_NAME,
     category: 'reference',
-    creator: SITE_PUBLISHER,
-    publisher: SITE_PUBLISHER,
-    authors: [{ name: SITE_PUBLISHER, url: SITE_ORIGIN }],
+    publisher: SITE_NAME,
     referrer: 'strict-origin-when-cross-origin',
     robots: INDEXABLE_ROBOTS,
     icons: siteIcons,
@@ -149,13 +147,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     lists: t('nav.lists')
   };
   const footerStrings: FooterStrings = {
-    project: t('footer.project'),
     openSource: t('footer.openSource'),
     privacy: t('footer.privacy'),
     terms: t('footer.terms'),
     contact: t('footer.contact'),
     license: t('footer.license'),
-    frontendVersion: t('footer.frontendVersion'),
+    frontendVersion: t('footer.frontendVersion', { version: packageJson.version }),
     apiDocs: t('footer.apiDocs'),
     apiSource: t('footer.apiSource'),
     frontendSource: t('footer.frontendSource'),
@@ -198,7 +195,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
 function Header({ navLabel, navLinks, listCounterLabel }: { navLabel: string; navLinks: NavLinks; listCounterLabel: string }) {
   return (
     <header className="global-header" role="banner">
-      <p className="title-primary">ETHNOS_APP</p>
+      <p className="title-primary">{SITE_WORDMARK}</p>
       <nav className="main-navigation" role="navigation" aria-label={navLabel}>
         <LocaleLink warm className="nav-breadcrumb" href="/">{navLinks.home}</LocaleLink>
         <span className="breadcrumb-separator" aria-hidden="true"> • </span>
@@ -218,7 +215,7 @@ function Footer({ label, strings }: { label: string; strings: FooterStrings }) {
   return (
     <footer className="footer" aria-label={label}>
       <div className="footer-sources">
-        <a href={SITE_ORIGIN} target="_blank" rel="noopener noreferrer">{strings.project}</a> • {strings.openSource} • <LocaleLink href="/license">{strings.license}</LocaleLink> • {strings.frontendVersion} • <LocaleLink href="/privacy">{strings.privacy}</LocaleLink> • <LocaleLink href="/terms">{strings.terms}</LocaleLink> • {strings.contact}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> • {strings.apiDocs}: <a href="https://api.ethnos.app/docs" target="_blank" rel="noopener noreferrer">api.ethnos.app/docs</a> • {strings.apiSource}: <a href={API_REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub</a> • {strings.doi}: 10.5281/zenodo.17049435 • {strings.frontendSource}: <a href={SITE_REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub</a> • {strings.doi}: 10.5281/zenodo.17050053 • <a href="https://cruz.rio.br" target="_blank" rel="noopener noreferrer">cruz.rio.br</a> • {strings.tagline}
+        <a href={SITE_ORIGIN} target="_blank" rel="noopener noreferrer">{SITE_WORDMARK}</a> • {strings.openSource} • <LocaleLink href="/license">{strings.license}</LocaleLink> • {strings.frontendVersion} • <LocaleLink href="/privacy">{strings.privacy}</LocaleLink> • <LocaleLink href="/terms">{strings.terms}</LocaleLink> • {strings.contact}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> • {strings.apiDocs}: <a href="https://api.ethnos.app/docs" target="_blank" rel="noopener noreferrer">api.ethnos.app/docs</a> • {strings.apiSource}: <a href={API_REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub</a> • {strings.doi}: 10.5281/zenodo.17049435 • {strings.frontendSource}: <a href={SITE_REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub</a> • {strings.doi}: 10.5281/zenodo.17050053 • <a href="https://cruz.rio.br" target="_blank" rel="noopener noreferrer">cruz.rio.br</a> • {strings.tagline}
       </div>
     </footer>
   );

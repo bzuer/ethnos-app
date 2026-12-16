@@ -1,5 +1,5 @@
 [Unit]
-Description=Hourly IndexNow submission for Ethnos
+Description=Hourly IndexNow submission for Ethnos Bibliography
 
 [Timer]
 OnCalendar=hourly

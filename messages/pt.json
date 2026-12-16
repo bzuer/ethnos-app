@@ -17,13 +17,12 @@
       "es": "Español"
     },
     "footer": {
-      "project": "Ethnos_APP",
       "openSource": "Projeto Open Source",
       "privacy": "Privacidade e Cookies",
       "terms": "Termos de Uso",
       "contact": "Contato",
       "license": "Licença MIT",
-      "frontendVersion": "Frontend v2.0.0",
+      "frontendVersion": "Frontend v{version}",
       "apiDocs": "Documentação da API",
       "apiSource": "Código da API",
       "frontendSource": "Código do Frontend",
@@ -374,7 +373,7 @@
     "title": "Manutenção programada",
     "heading": "Voltamos em instantes",
     "info": "Estado",
-    "description": "O Ethnos está temporariamente fora do ar para uma manutenção no catálogo. A busca, os periódicos e as listas pessoais retornam assim que o serviço for concluído.",
+    "description": "A Ethnos está temporariamente fora do ar para uma manutenção no catálogo. A busca, os periódicos e as listas pessoais retornam assim que o serviço for concluído.",
     "tryAgain": "Tente novamente em alguns minutos. As listas salvas no seu navegador não são afetadas.",
     "contact": "Se a página continuar indisponível, escreva ao projeto em"
   },
@@ -420,12 +419,12 @@
   "metadata": {
     "subjectsDetail": {
       "title": "Assunto",
-      "description": "Registro de assunto na bibliografia Ethnos com as obras de antropologia e sociologia classificadas nele, das adições mais recentes às mais antigas.",
+      "description": "Registro de assunto na Ethnos Bibliography com as obras de antropologia e sociologia classificadas nele, das adições mais recentes às mais antigas.",
       "keywords": "assunto, palavra-chave, obras, classificação, antropologia, sociologia, Ethnos"
     },
     "institutionsDetail": {
       "title": "Detalhes da Instituição",
-      "description": "Perfil institucional na bibliografia Ethnos com suas obras, publicações mais citadas e mais antigas, pesquisas financiadas e exportação.",
+      "description": "Perfil institucional na Ethnos Bibliography com suas obras, publicações mais citadas e mais antigas, pesquisas financiadas e exportação.",
       "keywords": "perfil de instituição, ROR, OpenAlex, produção de pesquisa, antropologia, sociologia"
     },
     "home": {
@@ -435,12 +434,12 @@
     },
     "search": {
       "title": "Busca",
-      "description": "Busca avançada na bibliografia Ethnos: filtre obras de antropologia e sociologia por título, autor, periódico, assunto, ano, tipo e idioma.",
+      "description": "Busca avançada na Ethnos Bibliography: filtre obras de antropologia e sociologia por título, autor, periódico, assunto, ano, tipo e idioma.",
       "keywords": "busca avançada, antropologia, sociologia, consulta acadêmica, Ethnos"
     },
     "results": {
       "title": "Resultados",
-      "description": "Endereço de busca legado mantido para links antigos; encaminha para a página de resultados do Ethnos em antropologia, sociologia e etnografia.",
+      "description": "Endereço de busca legado mantido para links antigos; encaminha para a página de resultados da Ethnos em antropologia, sociologia e etnografia.",
       "keywords": "resultados, redirecionamento, busca bibliográfica, Ethnos"
     },
     "venues": {
@@ -450,37 +449,37 @@
     },
     "venuesDetail": {
       "title": "Detalhes do Periódico",
-      "description": "Perfil de periódico na bibliografia Ethnos com métricas SJR, SNIP e CiteScore, identificadores, descrição editorial, assuntos e obras indexadas.",
+      "description": "Perfil de periódico na Ethnos Bibliography com métricas SJR, SNIP e CiteScore, identificadores, descrição editorial, assuntos e obras indexadas.",
       "keywords": "métricas de periódicos, SJR, SNIP, CiteScore, antropologia, sociologia"
     },
     "works": {
       "title": "Obras",
-      "description": "Catálogo de obras indexadas na bibliografia Ethnos de antropologia e sociologia, com resumos, citações, referências e ferramentas de exportação.",
+      "description": "Catálogo de obras indexadas na Ethnos Bibliography de antropologia e sociologia, com resumos, citações, referências e ferramentas de exportação.",
       "keywords": "obras, antropologia, sociologia, catálogo bibliográfico, Ethnos"
     },
     "workDetail": {
       "title": "Detalhes da Obra",
-      "description": "Registro bibliográfico completo no Ethnos com autores, DOI e identificadores, resumo, citações, referências, impacto e exportação BibTeX, RIS e APA.",
+      "description": "Registro bibliográfico completo na Ethnos com autores, DOI e identificadores, resumo, citações, referências, impacto e exportação BibTeX, RIS e APA.",
       "keywords": "metadados, DOI, antropologia, sociologia, citações, Open Access"
     },
     "searchResults": {
       "title": "Resultados da Busca",
-      "description": "Resultados de busca da bibliografia Ethnos: obras de antropologia e sociologia com metadados, filtros aplicados, total de resultados e paginação.",
+      "description": "Resultados de busca da Ethnos Bibliography: obras de antropologia e sociologia com metadados, filtros aplicados, total de resultados e paginação.",
       "keywords": "resultados de busca, antropologia, sociologia, pesquisa bibliográfica"
     },
     "searchGlobal": {
       "title": "Busca Global",
-      "description": "Busca unificada na bibliografia Ethnos que retorna obras, com os autores relacionados à consulta oferecidos como forma de refiná-la.",
+      "description": "Busca unificada na Ethnos Bibliography que retorna obras, com os autores relacionados à consulta oferecidos como forma de refiná-la.",
       "keywords": "busca global, obras, autores, pesquisa bibliográfica"
     },
     "lists": {
       "title": "Minha Lista",
-      "description": "Lista de leitura pessoal no Ethnos: salve obras durante a navegação e exporte as referências em BibTeX, RIS ou APA para seu gerenciador.",
+      "description": "Lista de leitura pessoal na Ethnos: salve obras durante a navegação e exporte as referências em BibTeX, RIS ou APA para seu gerenciador.",
       "keywords": "lista de leitura, exportação bibliográfica, BibTeX, RIS, referências"
     },
     "persons": {
       "title": "Detalhes da Pessoa",
-      "description": "Registro de pesquisador na bibliografia Ethnos com ORCID e Lattes, afiliação, publicações, áreas de atuação e exportação de citações.",
+      "description": "Registro de pesquisador na Ethnos Bibliography com ORCID e Lattes, afiliação, publicações, áreas de atuação e exportação de citações.",
       "keywords": "perfil acadêmico, autor, antropologia, sociologia, ORCID, Lattes"
     },
     "license": {
@@ -514,22 +513,22 @@
       "docs": "Documentation"
     },
     "descriptors": {
-      "personProfile": "Perfil de pesquisador de {name} na bibliografia de antropologia e sociologia do Ethnos.",
+      "personProfile": "Perfil de pesquisador de {name} na bibliografia de antropologia e sociologia da Ethnos.",
       "personAffiliations": "Afiliações: {value}.",
       "personOrcid": "ORCID: {value}.",
-      "subjectDetail": "Obras indexadas sob o assunto {term} na bibliografia de antropologia e sociologia do Ethnos.",
-      "institutionDetail": "Obras, autores e produção de pesquisa de {name} indexados na bibliografia de antropologia e sociologia do Ethnos.",
+      "subjectDetail": "Obras indexadas sob o assunto {term} na bibliografia de antropologia e sociologia da Ethnos.",
+      "institutionDetail": "Obras, autores e produção de pesquisa de {name} indexados na bibliografia de antropologia e sociologia da Ethnos.",
       "pageSuffix": "Página {page}.",
-      "worksIndexed": "{count, plural, one {# obra indexada} other {# obras indexadas}} no Ethnos.",
+      "worksIndexed": "{count, plural, one {# obra indexada} other {# obras indexadas}} na Ethnos.",
       "personRecord": "Lista de publicações, áreas de atuação e exportação em BibTeX, RIS e APA.",
       "personRecordShort": "Lista de publicações e exportação de citações.",
-      "venueProfile": "{name} na bibliografia de antropologia e sociologia do Ethnos: perfil com métricas, identificadores, assuntos e obras indexadas.",
+      "venueProfile": "{name} na bibliografia de antropologia e sociologia da Ethnos: perfil com métricas, identificadores, assuntos e obras indexadas.",
       "venuePublisher": "Publicado por {publisher}.",
       "entityRecord": "Obras recentes, mais citadas e mais antigas, com exportação em BibTeX, RIS e APA.",
       "entityRecordShort": "Lista de obras e exportação de citações.",
       "workRecord": "Registro bibliográfico com citações, referências, identificadores e exportação em BibTeX, RIS e APA.",
       "workRecordMedium": "Registro bibliográfico com citações, referências e exportação.",
-      "workRecordShort": "Registro bibliográfico no Ethnos."
+      "workRecordShort": "Registro bibliográfico na Ethnos."
     },
     "notFound": {
       "title": "Página Não Encontrada",
@@ -539,8 +538,8 @@
     "site": {
       "title": "Ethnos Bibliography — Pesquisa em Antropologia e Sociologia",
       "titleTemplate": "%s | Ethnos Bibliography",
-      "description": "O Ethnos oferece uma bibliografia aberta de antropologia e sociologia, reunindo obras, periódicos, métricas e ferramentas de pesquisa em um único catálogo.",
-      "abstract": "O Ethnos Bibliography é um ambiente de descoberta de referências dedicado a antropologia, sociologia e estudos etnográficos.",
+      "description": "A Ethnos oferece uma bibliografia aberta de antropologia e sociologia, reunindo obras, periódicos, métricas e ferramentas de pesquisa em um único catálogo.",
+      "abstract": "A Ethnos Bibliography é um ambiente de descoberta de referências dedicado a antropologia, sociologia e estudos etnográficos.",
       "keywords": "ferramenta de bibliografia de antropologia, índice de pesquisa em sociologia, plataforma de referências de etnografia, base bibliográfica aberta, catálogo de ciências sociais latino-americanas, diretório de periódicos de antropologia, exportação de métricas de pesquisa"
     },
     "docs": {
@@ -668,7 +667,7 @@
       "search": {
         "name": "Busca avançada",
         "shortName": "Busca",
-        "description": "Abrir o formulário de busca avançada do Ethnos."
+        "description": "Abrir o formulário de busca avançada da Ethnos."
       },
       "venues": {
         "name": "Diretório de periódicos",

@@ -1,5 +1,5 @@
 [Unit]
-Description=Ethnos IndexNow submission of new and changed URLs
+Description=Ethnos Bibliography IndexNow submission of new and changed URLs
 After=network-online.target nginx.service ethnos-app.service
 Wants=network-online.target
 
