@@ -1,6 +1,7 @@
 import 'server-only';
 import { promises as fs, readFileSync } from 'node:fs';
 import path from 'node:path';
+import type { Locale } from '@/i18n/config';
 import { inlineText, parseMarkdown, slugifyHeading, type BlockNode, type InlineNode } from './markdown';
 
 export type DocCollectionId = 'corpus';
@@ -166,6 +167,14 @@ export async function getDocChapter(collection: DocCollection, slug: string): Pr
   };
 }
 
+export type LegalDocumentName = 'privacy' | 'terms';
+
+export async function getLegalDocument(name: LegalDocumentName, locale: Locale): Promise<DocDocument> {
+  const file = `${name}.${locale}.md`;
+  const raw = await fs.readFile(path.join(process.cwd(), 'docs', 'legal', file), 'utf8');
+  return prepareDocument(parseMarkdown(raw), `legal/${file}`, null);
+}
+
 async function loadDocument(sourceFile: string, chapterNumber: number | null): Promise<DocDocument> {
   const cached = documentCache.get(sourceFile);
   if (cached) return cached;
@@ -282,8 +291,7 @@ function resolveInline(nodes: InlineNode[], sourceFile: string): InlineNode[] {
 export function resolveDocHref(href: string, sourceFile: string): string | null {
   const trimmed = href.trim();
   if (!trimmed) return null;
-  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return trimmed;
-  if (trimmed.startsWith('#')) return trimmed;
+  if (/^(https?:|mailto:|tel:|[/#])/i.test(trimmed)) return trimmed;
   const [target, hash] = splitHash(trimmed);
   if (!target) return hash ? `#${hash}` : null;
   const resolved = normalizeRelative(path.posix.dirname(sourceFile), target);

@@ -3,8 +3,8 @@ import { execFile } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { defaultLocale } from '@/i18n/config';
-import { listDocPages } from './docs';
+import { defaultLocale, locales } from '@/i18n/config';
+import { listDocPages, type LegalDocumentName } from './docs';
 import { listRecentlyAddedWorks } from './endpoints';
 import { localeUrl } from './site';
 
@@ -62,8 +62,9 @@ const STATIC_PAGES: Array<{ path: string; changeFrequency: ChangeFrequency; prio
   { path: '/venues', changeFrequency: 'weekly', priority: 0.8 }
 ];
 
+const LEGAL_PAGES: LegalDocumentName[] = ['privacy', 'terms'];
+
 const TRAILING_PAGES: Array<{ path: string; changeFrequency: ChangeFrequency; priority: number }> = [
-  { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/license', changeFrequency: 'yearly', priority: 0.2 }
 ];
 
@@ -147,7 +148,15 @@ async function buildPagesSection(): Promise<SitemapSectionData> {
       priority: 0.6
     }))
   );
-  const entries: SitemapEntry[] = [...STATIC_PAGES, ...docEntries, ...TRAILING_PAGES];
+  const legalEntries = await Promise.all(
+    LEGAL_PAGES.map(async (name) => ({
+      path: `/${name}`,
+      lastModified: newestDate(await Promise.all(locales.map((locale) => resolveSourceDate(docSource(`legal/${name}.${locale}.md`))))),
+      changeFrequency: 'yearly' as ChangeFrequency,
+      priority: 0.2
+    }))
+  );
+  const entries: SitemapEntry[] = [...STATIC_PAGES, ...docEntries, ...legalEntries, ...TRAILING_PAGES];
   return { entries, lastModified: newestDate(entries.map((entry) => entry.lastModified)) };
 }
 

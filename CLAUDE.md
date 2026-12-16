@@ -57,7 +57,7 @@ scripts/nginx/render-config.sh      Renders/installs the vhost
 scripts/systemd/                    Unit templates (app + opt-in IndexNow timer)
 scripts/seo/                        SEO audit and IndexNow submitter
 docs/SEO.md                         SEO/indexability contract
-docs/PRIVACY_AND_COOKIES{,_PT,_ES}.md  Privacy page body, one file per locale
+docs/legal/{privacy,terms}.{en,pt,es}.md  Privacy notice and terms of use, one file per locale
 docs/data_doc/                      Corpus documentation (rendered at /docs/corpus)
 docs/~data_doc/                     Corpus chapter drafts (not rendered)
 docs/concepts/                      Visual references (not rendered)
@@ -77,7 +77,7 @@ Every search result is a work. Searching an author, a venue, a subject or an ins
 
 ## Rendering and data
 
-- **Static shells** — home, search, search results, global search, venues catalog, lists, docs, privacy, license and maintenance are prerendered at build time; the home revalidates hourly, and each render shows 20 works drawn at random from the 100 newest (`getHomeRecentWorks`, one `/works/showcase` request), so its updates list follows the corpus. They never read `headers()`, `cookies()` or `searchParams` on the server; client components read the URL after mount.
+- **Static shells** — home, search, search results, global search, venues catalog, lists, docs, privacy, terms, license and maintenance are prerendered at build time; the home revalidates hourly, and each render shows 20 works drawn at random from the 100 newest (`getHomeRecentWorks`, one `/works/showcase` request), so its updates list follows the corpus. They never read `headers()`, `cookies()` or `searchParams` on the server; client components read the URL after mount.
 - **Entity pages are dynamic** — `works/[id]`, `persons/[id]`, `venues/[id]`, `institutions/[id]` and `subjects/[id]` are `force-dynamic` and read `?page=N` from `searchParams` (through `resolvePageParam`); a page past the last one answers 404, a failed list fetch renders an empty tab. The corpus is a long tail of millions of URLs, so a per-process render cache would cost more than it saves.
 - **One HTTP path to the API** — `fetchJson()` injects `x-access-key` from `ETHNOS_API_KEY` (all traffic leaves one IP, and without the key the API limits it to 120 requests a minute), times out at 8 s and retries once on `502`, network errors and timeouts; any other status is final (a `503 REQUEST_TIMEOUT` is the API's statement budget, which a retry only repeats). There is no `src/app/api/**` route and must not be one. The API sits behind its own nginx: a stopped API answers HTML `502`, which is never a missing entity.
 - **Client → backend = server actions** in `src/lib/actions.ts`. A client component never calls `fetch` against the API or knows its URL.
@@ -111,8 +111,10 @@ The contract is the live OpenAPI spec, `http://127.0.0.1:1211/docs.json` (Swagge
 - **Subject terms link to a filtered search** through `SubjectLinks` (`/search/results?…&subject=<term>`, `rel="nofollow"`); the only link to `/subjects/{id}` is a subject's parent row.
 - **Files tab**: the work page uses `work-actions.tsx` (access links, add to list, JSON/BibTeX/RIS/APA); the other entities use `EntityTools` with `kind`, `entityId`, `filename`, `worksCount` and a label (subjects offer JSON only: their rows have no authors, DOI or venue). Exports are fetched on click: the entity JSON is the upstream record plus `_links` (`getEntityRecord` fetches it bare; the work adds `authoritative_metrics`), the works corpus comes from `getEntityExportWorks` (person: every work; venue: current year, stamped with the venue and publisher its rows lack; institution and subject: first 100; a 5,000-work stop, and `scope.truncated` is always surfaced). `normWork` is the citation shape: it reads every row shape (detail, list, person, institution, venue, subject rows and reading-list items) and prefers the full `author_string` to any preview. `docx` is reached only through `await import('@/lib/work-export-docx')`.
 - **Reading list** — `src/lib/reading-list.ts` is its only implementation (`readList`, `writeList`, `isListed`, `subscribeToList`); `ReadingListCounter` and `ListToggleBadge` subscribe to it. Items are `toListItem` records, whose `authors` is a list of names (`pickAuthorNames`, the 3-name preview on entity lists); list exports refetch each work without its citation lists.
-- **Privacy** renders `docs/PRIVACY_AND_COOKIES{,_PT,_ES}.md` for the page locale.
-- **Documentation** (`/docs`, `/docs/{collection}`, `/docs/{collection}/{slug}`) renders repository Markdown through the dependency-free parser (`markdown.ts` → typed AST, no injected HTML). `DOC_COLLECTIONS` (`docs.ts`) is the manifest; an empty source file is an unpublished chapter. The body is the English source; only the chrome (`docs.*`) is localized, and it stays English in all three files until reviewed translations exist. The section has no header or footer link.
+- **Legal pages** — `/privacy` (Privacy and Cookies) and `/terms` (Terms of Use) render `docs/legal/{name}.{locale}.md` through `getLegalDocument` (`docs.ts`) and the documentation renderer; `/license` is the MIT text. The three locale files of a text say the same thing, each opens with its effective date, and any change updates that date in all three. The footer links the three pages and `CONTACT_EMAIL`.
+- **The privacy notice describes what the code and the infrastructure do**, so a change to any of these updates `docs/legal/privacy.*.md` in the same commit: the browser holds only `NEXT_LOCALE` (written by `LocaleSwitcher`, 1 year) and `ethnos_app_personal_list` (local storage), both strictly necessary, which is why there is no consent banner; pages load nothing from another origin and run no analytics, advertising or third-party script; the API receives no visitor IP, cookie or header; the access logs (the vhost's and the bot-help gateway's, see Production) are deleted after 14 days and the gateway's daily reports after 90; Cloudflare may set only its security cookies (`__cf_bm`, `cf_clearance`, `_cfuvid`). A new cookie or storage key, external origin, log field, retention period or challenge cookie (the gateway's planned Anubis layer) is a change to the notice.
+- **Contacts** — `contact@ethnos.app` for general questions and record corrections (`CONTACT_EMAIL` in `site.ts`, the only address in code: footer and maintenance page), `privacy@ethnos.app` for data protection and rights requests (also the LGPD *encarregado* channel), `legal@ethnos.app` for legal and copyright notices. The legal texts write the addresses in their Markdown.
+- **Documentation** (`/docs`, `/docs/{collection}`, `/docs/{collection}/{slug}`) renders repository Markdown through the dependency-free parser (`markdown.ts` → typed AST, no injected HTML). `DOC_COLLECTIONS` (`docs.ts`) is the manifest; an empty source file is an unpublished chapter. A link is a relative `.md` path (resolved to its route), an absolute site path (localized by `LocaleLink`), an anchor or an external URL. The body is the English source; only the chrome (`docs.*`) is localized, and it stays English in all three files until reviewed translations exist. The section has no header or footer link.
 - **External identifiers** link out (`target="_blank" rel="noopener noreferrer"`) through the registry in `src/lib/identifiers.ts`, whose keys are the normalized (hyphen/underscore-free) forms; an unregistered key is not rendered.
 
 ## i18n
@@ -131,7 +133,7 @@ Nothing in the app calls Google. Google takes neither IndexNow nor sitemap pings
 ## Production
 
 ```
-edge (Cloudflare) → nginx :1212 → next start -H localhost -p 1202
+edge (Cloudflare) → cloudflared → bot-help gateway 127.0.0.1:1200 → nginx :1212 → next start -H localhost -p 1202
                     nginx :1211 → API 127.0.0.1:1201
 ```
 
@@ -143,13 +145,14 @@ edge (Cloudflare) → nginx :1212 → next start -H localhost -p 1202
   - caps the upstream at 64 concurrent connections (`max_conns`), so a flood is shed at once instead of queueing in Node;
   - is the only compressor (`compress: false` in Next; `gzip_types` keeps `text/x-component` for RSC);
   - adds no headers to proxied responses (they come from `next.config.mjs`), does not intercept errors, and streams (`proxy_buffering off`);
-  - logs the combined format plus `rt=`, `urt=`, `ip=` (`CF-Connecting-IP`) and `ray=`.
+  - logs the combined format plus `rt=`, `urt=`, `ip=` (`CF-Connecting-IP`) and `ray=` under `/var/log/nginx`, which the distribution's logrotate keeps 14 days.
 - Cloudflare 504 after ~5 s = nginx could not connect (Node's accept queue is full); after ~60 s = no answer within the read timeout; an immediate 502 = the app is down or over the connection cap.
 - **Stylesheet**: pages link `/css/styles.min.css?v=<content hash>` (computed in `next.config.mjs`), served `immutable`; a CSS change reaches users only through a rebuild.
-- **CSP** lives in `next.config.mjs`, report-only unless `CSP_ENFORCE=1` at build time; `'unsafe-inline'` is required by the prerendered hydration scripts. A new external asset needs its origin added first.
+- **CSP** lives in `next.config.mjs`, report-only unless `CSP_ENFORCE=1` at build time; `'unsafe-inline'` is required by the prerendered hydration scripts. A new external asset needs its origin added first, and a change to the privacy notice, which promises none.
 - **Maintenance**: `MAINTENANCE_MODE` (set by a systemd drop-in through `manage.sh maintenance`) makes the proxy answer every request with the localized maintenance page, HTTP 503 and `Retry-After`.
 - **IndexNow**: with `INDEXNOW_AUTOSUBMIT=1` (production host only), `systemd:install` installs an hourly timer that submits new or re-dated sitemap URLs, keeping state in `.cache/indexnow/state.json`. Never resubmit the whole corpus.
-- **Cloudflare** is configured by the operator, outside this repository.
+- **bot-help gateway** (`~/bot-help`, its own repository, read-only from here) sits between cloudflared and the vhost: it classifies every request and logs it as JSON (time, IP when the zone forwards `CF-Connecting-IP`, country, URL, status, timings, referrer, user agent, `Accept*`, `Sec-Fetch-*`, `Sec-CH-UA*`, whether a cookie was sent, class and verification) to `/var/log/nginx/bot-help.access.log`, and keeps daily reports, which list the most active addresses, in `/var/lib/bot-help/reports` for 90 days. A change there is a change to the privacy notice.
+- **Cloudflare** is configured by the operator, outside this repository. The privacy notice rules out analytics injected at the edge (Web Analytics, RUM, Zaraz).
 
 ## Gotchas
 

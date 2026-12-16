@@ -20,6 +20,8 @@
       "project": "Ethnos_APP",
       "openSource": "Open Source Project",
       "privacy": "Privacy and Cookies",
+      "terms": "Terms of Use",
+      "contact": "Contact",
       "license": "MIT License",
       "frontendVersion": "Frontend v2.0.0",
       "apiDocs": "API Documentation",
@@ -359,7 +361,7 @@
     "savedItems": "Saved items",
     "export": "Export",
     "emptyStateTitle": "Your personal list is empty.",
-    "emptyStateDescription": "",
+    "emptyStateDescription": "Works you save stay only in this browser; Ethnos never receives a copy.",
     "exportUnavailable": "Export options available after adding items."
   },
   "notFound": {
@@ -374,8 +376,7 @@
     "info": "Status",
     "description": "Ethnos is temporarily offline while we perform maintenance on the catalog. Search, journals, and reading lists will return as soon as the work is done.",
     "tryAgain": "Please retry in a few minutes. Saved lists in your browser are not affected.",
-    "contact": "If the page stays unavailable, write to the project at",
-    "contactEmail": "contact@ethnos.app"
+    "contact": "If the page stays unavailable, write to the project at"
   },
   "institutions": {
     "detail": {
@@ -487,10 +488,15 @@
       "description": "MIT license terms for the Ethnos Bibliography frontend: permission to use, copy, modify and distribute the software, and its warranty disclaimer.",
       "keywords": "MIT license, open source license, Ethnos Bibliography, frontend licensing"
     },
+    "terms": {
+      "title": "Terms of Use",
+      "description": "Terms of use of Ethnos Bibliography, a free and non-commercial catalogue: accuracy of bibliographic records, external links, acceptable use and liability.",
+      "keywords": "terms of use, acceptable use, external links, liability, Ethnos Bibliography"
+    },
     "privacy": {
       "title": "Privacy and Cookies",
-      "description": "Privacy and cookies policy of Ethnos Bibliography: the language preference cookie, local storage for reading lists, and server-side data fetching.",
-      "keywords": "privacy, cookies, local storage, data handling, Ethnos Bibliography"
+      "description": "How Ethnos Bibliography handles data: no accounts, analytics or ads; your reading list and language stay in your browser; 14-day security logs; your rights.",
+      "keywords": "privacy, cookies, GDPR, LGPD, local storage, data protection, Ethnos Bibliography"
     },
     "maintenance": {
       "title": "Maintenance",
@@ -646,6 +652,9 @@
         }
       }
     }
+  },
+  "legal": {
+    "contents": "Contents"
   },
   "manifest": {
     "name": "Ethnos Bibliography — Anthropology & Sociology Research",

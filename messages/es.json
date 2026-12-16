@@ -20,6 +20,8 @@
       "project": "Ethnos_APP",
       "openSource": "Proyecto Open Source",
       "privacy": "Privacidad y Cookies",
+      "terms": "Términos de Uso",
+      "contact": "Contacto",
       "license": "Licencia MIT",
       "frontendVersion": "Frontend v2.0.0",
       "apiDocs": "Documentación de la API",
@@ -359,7 +361,7 @@
     "savedItems": "Elementos guardados",
     "export": "Exportar",
     "emptyStateTitle": "Tu lista personal está vacía.",
-    "emptyStateDescription": "",
+    "emptyStateDescription": "Las obras que guardas se quedan solo en este navegador; Ethnos nunca recibe una copia.",
     "exportUnavailable": "Opciones de exportación disponibles tras añadir elementos."
   },
   "notFound": {
@@ -374,8 +376,7 @@
     "info": "Estado",
     "description": "Ethnos está temporalmente fuera de servicio mientras realizamos mantenimiento sobre el catálogo. La búsqueda, las revistas y las listas personales volverán en cuanto termine el trabajo.",
     "tryAgain": "Vuelve a intentarlo en unos minutos. Las listas guardadas en tu navegador no se ven afectadas.",
-    "contact": "Si la página sigue sin estar disponible, escribe al proyecto a",
-    "contactEmail": "contact@ethnos.app"
+    "contact": "Si la página sigue sin estar disponible, escribe al proyecto a"
   },
   "institutions": {
     "detail": {
@@ -487,10 +488,15 @@
       "description": "Términos de la licencia MIT del frontend de Ethnos Bibliography: permiso para usar, copiar, modificar y distribuir el software, sin garantía alguna.",
       "keywords": "licencia MIT, licencia open source, Ethnos Bibliography, licenciamiento del frontend"
     },
+    "terms": {
+      "title": "Términos de Uso",
+      "description": "Términos de uso de Ethnos Bibliography, catálogo gratuito y sin fines comerciales: exactitud de registros, enlaces externos, uso aceptable y responsabilidad.",
+      "keywords": "términos de uso, uso aceptable, enlaces externos, responsabilidad, Ethnos Bibliography"
+    },
     "privacy": {
       "title": "Privacidad y Cookies",
-      "description": "Política de privacidad y cookies de Ethnos Bibliography: cookie de idioma, almacenamiento local de la lista de lectura y consultas en el servidor.",
-      "keywords": "privacidad, cookies, local storage, manejo de datos, Ethnos Bibliography"
+      "description": "Cómo trata los datos Ethnos Bibliography: sin cuentas, analítica ni anuncios; lista e idioma en el navegador; registros de seguridad de 14 días; tus derechos.",
+      "keywords": "privacidad, cookies, RGPD, LGPD, almacenamiento local, protección de datos, Ethnos Bibliography"
     },
     "maintenance": {
       "title": "Mantenimiento",
@@ -646,6 +652,9 @@
         }
       }
     }
+  },
+  "legal": {
+    "contents": "Índice"
   },
   "manifest": {
     "name": "Ethnos Bibliography — Investigación en Antropología y Sociología",

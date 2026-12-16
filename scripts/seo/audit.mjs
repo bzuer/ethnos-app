@@ -425,6 +425,7 @@ async function main() {
     check(unpublished.status === 404, 'unpublished documentation answers 404', `status ${unpublished.status}`);
   }
   await auditPage(options.base, '/privacy', { locale: 'en' });
+  await auditPage(options.base, '/terms', { locale: 'en' });
   await auditPage(options.base, '/license', { locale: 'en' });
   await auditPage(options.base, '/search/results', { locale: 'en', noindex: true });
   await auditPage(options.base, '/search/global', { locale: 'en', noindex: true });
