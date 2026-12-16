@@ -2,7 +2,7 @@
 
 **Fecha de vigencia:** 16 de diciembre de 2026
 
-Ethnos es un catálogo bibliográfico gratuito y sin fines comerciales de antropología y sociología. Este aviso explica qué datos trata el sitio, por qué, durante cuánto tiempo y qué derechos tienes, como exigen el Reglamento General de Protección de Datos de la Unión Europea (RGPD), la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018) y las normas europeas de ePrivacy.
+Ethnos Bibliography (ethnos.app) es un catálogo bibliográfico gratuito y sin fines comerciales de antropología y sociología. Este aviso explica qué datos trata el sitio, por qué, durante cuánto tiempo y qué derechos tienes, como exigen el Reglamento General de Protección de Datos de la Unión Europea (RGPD), la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018) y las normas europeas de ePrivacy.
 
 ## En resumen
 
@@ -15,7 +15,9 @@ Ethnos es un catálogo bibliográfico gratuito y sin fines comerciales de antrop
 
 ## Quién es el responsable
 
-El responsable del tratamiento es el **Ethnos Research Lab**, que publica Ethnos en ethnos.app.
+Ethnos Bibliography está bajo la responsabilidad de **Bruno Cruz**, responsable del tratamiento de los datos personales descritos en este aviso.
+
+**Dirección:** Programa de Pós-Graduação em Antropologia Social, Museu Nacional, UFRJ, Quinta da Boa Vista, São Cristóvão, Rio de Janeiro – RJ, CEP 20940-040, Brasil.
 
 - Protección de datos y ejercicio de derechos: [privacy@ethnos.app](mailto:privacy@ethnos.app). Esta dirección es también el canal de comunicación con la persona a cargo de la protección de datos (el *encarregado* de la LGPD).
 - Consultas generales y correcciones de registros bibliográficos: [contact@ethnos.app](mailto:contact@ethnos.app).

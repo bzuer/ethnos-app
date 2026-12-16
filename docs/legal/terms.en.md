@@ -2,7 +2,7 @@
 
 **Effective date:** 16 December 2026
 
-These terms govern the use of Ethnos (ethnos.app), a free bibliographic catalogue of anthropology and sociology published by the Ethnos Research Lab. By using the site you accept them; if you do not, please do not use it.
+These terms govern the use of Ethnos Bibliography (ethnos.app), a free bibliographic catalogue of anthropology and sociology under the responsibility of Bruno Cruz (Programa de Pós-Graduação em Antropologia Social, Museu Nacional, UFRJ, Quinta da Boa Vista, São Cristóvão, Rio de Janeiro – RJ, CEP 20940-040, Brazil). By using the site you accept them; if you do not, please do not use it.
 
 ## The service
 
@@ -38,7 +38,7 @@ Your list and its exports are stored and produced in your browser. Ethnos keeps 
 
 ## Availability and liability
 
-Ethnos is provided as is, with no warranty of accuracy, completeness or availability. It may change, pause for maintenance or close without notice. To the extent permitted by law, the Ethnos Research Lab is not liable for damage resulting from the use of the site or of the external sites it links to. Nothing in these terms limits the rights that the consumer protection law of your country grants you and that cannot be waived.
+Ethnos is provided as is, with no warranty of accuracy, completeness or availability. It may change, pause for maintenance or close without notice. To the extent permitted by law, the person responsible for Ethnos Bibliography is not liable for damage resulting from the use of the site or of the external sites it links to. Nothing in these terms limits the rights that the consumer protection law of your country grants you and that cannot be waived.
 
 ## Privacy
 

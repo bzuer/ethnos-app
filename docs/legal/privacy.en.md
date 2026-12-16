@@ -2,7 +2,7 @@
 
 **Effective date:** 16 December 2026
 
-Ethnos is a free, non-commercial bibliographic catalogue of anthropology and sociology. This notice explains what data the site handles, why, for how long, and what rights you have, as required by the EU General Data Protection Regulation (GDPR), the Brazilian General Data Protection Law (LGPD, Law 13.709/2018) and the EU ePrivacy rules.
+Ethnos Bibliography (ethnos.app) is a free, non-commercial bibliographic catalogue of anthropology and sociology. This notice explains what data the site handles, why, for how long, and what rights you have, as required by the EU General Data Protection Regulation (GDPR), the Brazilian General Data Protection Law (LGPD, Law 13.709/2018) and the EU ePrivacy rules.
 
 ## In short
 
@@ -15,7 +15,9 @@ Ethnos is a free, non-commercial bibliographic catalogue of anthropology and soc
 
 ## Who is responsible
 
-The controller is the **Ethnos Research Lab**, which publishes Ethnos at ethnos.app.
+Ethnos Bibliography is under the responsibility of **Bruno Cruz**, the controller of the personal data described in this notice.
+
+**Address:** Programa de Pós-Graduação em Antropologia Social, Museu Nacional, UFRJ, Quinta da Boa Vista, São Cristóvão, Rio de Janeiro – RJ, CEP 20940-040, Brazil.
 
 - Data protection and rights requests: [privacy@ethnos.app](mailto:privacy@ethnos.app). This address is also the channel to the person in charge of data protection (the *encarregado* under the LGPD).
 - General questions and corrections to bibliographic records: [contact@ethnos.app](mailto:contact@ethnos.app).

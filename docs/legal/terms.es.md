@@ -2,7 +2,7 @@
 
 **Fecha de vigencia:** 16 de diciembre de 2026
 
-Estos términos rigen el uso de Ethnos (ethnos.app), un catálogo bibliográfico gratuito de antropología y sociología publicado por el Ethnos Research Lab. Al usar el sitio los aceptas; si no estás de acuerdo con ellos, no uses el sitio.
+Estos términos rigen el uso de Ethnos Bibliography (ethnos.app), un catálogo bibliográfico gratuito de antropología y sociología bajo la responsabilidad de Bruno Cruz (Programa de Pós-Graduação em Antropologia Social, Museu Nacional, UFRJ, Quinta da Boa Vista, São Cristóvão, Rio de Janeiro – RJ, CEP 20940-040, Brasil). Al usar el sitio los aceptas; si no estás de acuerdo con ellos, no uses el sitio.
 
 ## El servicio
 
@@ -38,7 +38,7 @@ Tu lista y sus exportaciones se guardan y generan en tu navegador. Ethnos no con
 
 ## Disponibilidad y responsabilidad
 
-Ethnos se ofrece tal cual, sin garantía de exactitud, integridad ni disponibilidad. Puede cambiar, interrumpirse por mantenimiento o cerrar sin previo aviso. En la medida en que la ley lo permita, el Ethnos Research Lab no responde de los daños derivados del uso del sitio ni de los sitios externos a los que enlaza. Nada en estos términos limita los derechos irrenunciables que te reconoce la legislación de protección de los consumidores de tu país.
+Ethnos se ofrece tal cual, sin garantía de exactitud, integridad ni disponibilidad. Puede cambiar, interrumpirse por mantenimiento o cerrar sin previo aviso. En la medida en que la ley lo permita, el responsable de Ethnos Bibliography no responde de los daños derivados del uso del sitio ni de los sitios externos a los que enlaza. Nada en estos términos limita los derechos irrenunciables que te reconoce la legislación de protección de los consumidores de tu país.
 
 ## Privacidad
 
