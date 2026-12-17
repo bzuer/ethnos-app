@@ -62,7 +62,8 @@ const STATIC_PAGES: Array<{ path: string; changeFrequency: ChangeFrequency; prio
   { path: '/venues', changeFrequency: 'weekly', priority: 0.8 }
 ];
 
-const LEGAL_PAGES: Array<{ path: string; sources: SourceFile[] }> = [
+const TEXT_PAGES: Array<{ path: string; sources: SourceFile[] }> = [
+  { path: '/about', sources: locales.map((locale) => docSource(`about/about.${locale}.md`)) },
   { path: '/privacy', sources: locales.map((locale) => docSource(`legal/privacy.${locale}.md`)) },
   { path: '/terms', sources: locales.map((locale) => docSource(`legal/terms.${locale}.md`)) },
   { path: '/license', sources: [{ tracked: 'LICENSE', absolute: path.join(process.cwd(), 'LICENSE') }] }
@@ -148,15 +149,15 @@ async function buildPagesSection(): Promise<SitemapSectionData> {
       priority: 0.6
     }))
   );
-  const legalEntries = await Promise.all(
-    LEGAL_PAGES.map(async (page) => ({
+  const textEntries = await Promise.all(
+    TEXT_PAGES.map(async (page) => ({
       path: page.path,
       lastModified: newestDate(await Promise.all(page.sources.map(resolveSourceDate))),
       changeFrequency: 'yearly' as ChangeFrequency,
       priority: 0.2
     }))
   );
-  const entries: SitemapEntry[] = [...STATIC_PAGES, ...docEntries, ...legalEntries];
+  const entries: SitemapEntry[] = [...STATIC_PAGES, ...docEntries, ...textEntries];
   return { entries, lastModified: newestDate(entries.map((entry) => entry.lastModified)) };
 }
 

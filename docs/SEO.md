@@ -96,7 +96,7 @@ title template, description, abstract and keyword set.
 
 | Page | Robots |
 |------|--------|
-| `/`, `/search`, `/venues`, `/privacy`, `/terms`, `/license`, the published `/docs` tree, and every entity detail page | index, follow |
+| `/`, `/search`, `/venues`, `/about`, `/privacy`, `/terms`, `/license`, the published `/docs` tree, and every entity detail page | index, follow |
 | `/search/results`, `/search/global` | noindex, follow — internal search results, also `Disallow`ed in robots.txt (see Robots) |
 | `/lists` | noindex, follow — client-only personal reading list |
 | `/maintenance` | noindex, follow — also served with HTTP 503 while maintenance is on |
@@ -152,7 +152,7 @@ file holds up to 50,000 resources.
 
 | Section | Contents | Source | `<lastmod>` |
 |---------|----------|--------|-------------|
-| `pages` | `/`, `/search`, `/venues`, the published documentation tree, `/privacy`, `/terms`, `/license` | `STATIC_PAGES` + `listDocPages()` + `LEGAL_PAGES` in `src/lib/sitemap.ts` | documentation and legal pages: git commit date of the newest source (`docs/…`, `LICENSE`) |
+| `pages` | `/`, `/search`, `/venues`, the published documentation tree, `/about`, `/privacy`, `/terms`, `/license` | `STATIC_PAGES` + `listDocPages()` + `TEXT_PAGES` in `src/lib/sitemap.ts` | documentation, about and legal pages: git commit date of the newest source (`docs/…`, `LICENSE`) |
 | `recent` | every work added in the last 90 days, newest first, up to 50,000 works | `listRecentlyAddedWorks` → `/works?sort_by=id&sort_order=DESC` | the work's `added_to_database` |
 | `works` | 50,000 random works among those cited at least 10 times | `public/xml-list/top_works.xml` | none |
 | `venues` | the 50,000 best venues by `total_score` | `public/xml-list/top_venues.xml` | none |

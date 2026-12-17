@@ -175,6 +175,12 @@ export async function getLegalDocument(name: LegalDocumentName, locale: Locale):
   return prepareDocument(parseMarkdown(raw), `legal/${file}`, null);
 }
 
+export async function getAboutDocument(locale: Locale): Promise<DocDocument> {
+  const file = `about.${locale}.md`;
+  const raw = await fs.readFile(path.join(process.cwd(), 'docs', 'about', file), 'utf8');
+  return prepareDocument(parseMarkdown(raw), `about/${file}`, null);
+}
+
 async function loadDocument(sourceFile: string, chapterNumber: number | null): Promise<DocDocument> {
   const cached = documentCache.get(sourceFile);
   if (cached) return cached;

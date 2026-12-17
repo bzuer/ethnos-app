@@ -17,6 +17,7 @@
       "es": "Español"
     },
     "footer": {
+      "about": "Sobre",
       "openSource": "Projeto Open Source",
       "privacy": "Privacidade e Cookies",
       "terms": "Termos de Uso",
@@ -481,6 +482,11 @@
       "title": "Detalhes da Pessoa",
       "description": "Registro de pesquisador na Ethnos Bibliography com ORCID e Lattes, afiliação, publicações, áreas de atuação e exportação de citações.",
       "keywords": "perfil acadêmico, autor, antropologia, sociologia, ORCID, Lattes"
+    },
+    "about": {
+      "title": "Sobre",
+      "description": "O que é a Ethnos Bibliography: catálogo gratuito da literatura de antropologia e sociologia, de onde vêm seus registros, o que oferece e quem a mantém.",
+      "keywords": "sobre, antropologia, sociologia, catálogo bibliográfico, fontes, código aberto, Ethnos Bibliography"
     },
     "license": {
       "title": "Licença MIT",

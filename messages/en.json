@@ -17,6 +17,7 @@
       "es": "Español"
     },
     "footer": {
+      "about": "About",
       "openSource": "Open Source Project",
       "privacy": "Privacy and Cookies",
       "terms": "Terms of Use",
@@ -481,6 +482,11 @@
       "title": "Person Details",
       "description": "Researcher record in Ethnos Bibliography with ORCID and Lattes identifiers, affiliation, publications, subject expertise and citation exports.",
       "keywords": "academic profile, author, anthropology, sociology, ORCID, Lattes"
+    },
+    "about": {
+      "title": "About",
+      "description": "What Ethnos Bibliography is: a free catalogue of anthropology and sociology literature, where its records come from, what it offers and who maintains it.",
+      "keywords": "about, anthropology, sociology, bibliographic catalogue, sources, open source, Ethnos Bibliography"
     },
     "license": {
       "title": "MIT License",
