@@ -1,6 +1,6 @@
 # Privacy and Cookies
 
-**Effective date:** 16 December 2026
+**Effective date:** 17 December 2026
 
 Ethnos Bibliography (ethnos.app) is a free, non-commercial bibliographic catalogue of anthropology and sociology. This notice explains what data the site handles, why, for how long, and what rights you have, as required by the EU General Data Protection Regulation (GDPR), the Brazilian General Data Protection Law (LGPD, Law 13.709/2018) and the EU ePrivacy rules.
 
@@ -39,7 +39,7 @@ You can delete the list at any time with **Clear list** on the My List page, or 
 
 ### Connection and request data
 
-Every request to Ethnos crosses the Cloudflare network and then the project's own servers, where a protection gateway and the web server keep access logs. A log line records:
+Every request to Ethnos crosses the Cloudflare network. Unless Cloudflare answers it with a copy of a public page kept in its cache, it then reaches the project's own servers, where a protection gateway and the web server keep access logs. A log line records:
 
 - the date and time, the address requested (including the search terms when they are part of it), the response status, its size and how long it took;
 - your IP address, the country Cloudflare derives from it and Cloudflare's request identifier;

@@ -241,7 +241,11 @@ The audit requires the six search Disallow lines. There are no per-locale robots
 `next.config.mjs` sets `X-Content-Type-Options: nosniff`, `Referrer-Policy:
 strict-origin-when-cross-origin`, `X-DNS-Prefetch-Control: on` and the Content-Security-Policy
 (report-only unless `CSP_ENFORCE=1` at build time) for every path, plus the crawler cache policy
-for `robots.txt`, `sitemap.xml` and `/sitemaps/*`.
+for `robots.txt`, `sitemap.xml` and `/sitemaps/*` and a one-day lifetime for the icons. The nginx
+vhost replaces Next's `private, no-store` on entity pages answering 200 to a non-RSC request with
+`public, max-age=0, s-maxage=86400, stale-while-revalidate=604800`, so the edge can serve repeat
+fetches; the audit samples entity pages without asserting it, since it also runs against Next
+directly.
 
 ## Search-console verification
 

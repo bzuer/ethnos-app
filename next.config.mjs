@@ -46,6 +46,10 @@ const crawlableAsset = [
   { key: 'Cache-Control', value: 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400' }
 ];
 
+const icon = [
+  { key: 'Cache-Control', value: 'public, max-age=86400' }
+];
+
 const nextConfig = {
   reactStrictMode: true,
   compress: false,
@@ -72,7 +76,12 @@ const nextConfig = {
       { source: '/css/styles.min.css', has: versionQuery, headers: versionedCss },
       { source: '/robots.txt', headers: crawlableAsset },
       { source: '/sitemap.xml', headers: crawlableAsset },
-      { source: '/sitemaps/:path*', headers: crawlableAsset }
+      { source: '/sitemaps/:path*', headers: crawlableAsset },
+      { source: '/favicon.ico', headers: icon },
+      { source: '/favicon-:size.png', headers: icon },
+      { source: '/apple-touch-icon.png', headers: icon },
+      { source: '/android-chrome-:size.png', headers: icon },
+      { source: '/icons/:path*', headers: icon }
     ];
   }
 };
