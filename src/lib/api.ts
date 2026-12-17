@@ -40,7 +40,8 @@ export async function fetchJson<T>(path: string, init?: RequestInit & { timeoutM
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(`${API_BASE}${path}`, { cache: 'no-store', ...request, headers, signal: controller.signal });
+      const send = () => fetch(`${API_BASE}${path}`, { cache: 'no-store', ...request, headers, signal: controller.signal });
+      const res = await (globalThis.ethnosApiScope?.runInAsyncScope(send) ?? send());
       if (res.ok) return (await res.json()) as T;
       const error = await buildApiError(res);
       if (res.status !== 502 || attempt >= attempts) throw error;
