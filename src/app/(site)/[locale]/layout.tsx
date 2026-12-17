@@ -26,9 +26,8 @@ import {
   API_REPOSITORY,
   CONTACT_EMAIL,
   PRODUCER_AFFILIATION,
-  PRODUCER_PAGE,
   PRODUCER_NAME,
-  PRODUCER_EMAIL,
+  PRODUCER_PAGE,
   SITE_NAME,
   SITE_ORIGIN,
   SITE_REPOSITORY,
@@ -217,7 +216,7 @@ function Footer({ label, strings }: { label: string; strings: FooterStrings }) {
   return (
     <footer className="footer" aria-label={label}>
       <div className="footer-sources">
-        <a href={SITE_ORIGIN} target="_blank" rel="noopener noreferrer">{SITE_WORDMARK}</a> • {strings.openSource} • <LocaleLink href="/license">MIT</LocaleLink>, © <a href={`mailto:${PRODUCER_EMAIL}`}>{PRODUCER_NAME}</a> – {PRODUCER_AFFILIATION} • {strings.frontendVersion} • <LocaleLink href="/privacy">{strings.privacy}</LocaleLink> • <LocaleLink href="/terms">{strings.terms}</LocaleLink> • {strings.contact}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> • {strings.apiDocs}: <a href="https://api.ethnos.app/docs" target="_blank" rel="noopener noreferrer">api.ethnos.app/docs</a> • {strings.apiSource}: <a href={API_REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub</a> • {strings.doi}: 10.5281/zenodo.17049435 • {strings.frontendSource}: <a href={SITE_REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub</a> • {strings.doi}: 10.5281/zenodo.17050053 • <a href="https://cruz.rio.br" target="_blank" rel="noopener noreferrer">cruz.rio.br</a> • {strings.tagline}
+        <a href={SITE_ORIGIN} target="_blank" rel="noopener noreferrer">{SITE_WORDMARK}</a> • {strings.openSource} • <LocaleLink href="/license">MIT</LocaleLink>, © <a href={PRODUCER_PAGE} target="_blank" rel="noopener noreferrer">{PRODUCER_NAME}</a> – {PRODUCER_AFFILIATION} • {strings.frontendVersion} • <LocaleLink href="/privacy">{strings.privacy}</LocaleLink> • <LocaleLink href="/terms">{strings.terms}</LocaleLink> • {strings.contact}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> • {strings.apiDocs}: <a href="https://api.ethnos.app/docs" target="_blank" rel="noopener noreferrer">api.ethnos.app/docs</a> • {strings.apiSource}: <a href={API_REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub</a> • {strings.doi}: 10.5281/zenodo.17049435 • {strings.frontendSource}: <a href={SITE_REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub</a> • {strings.doi}: 10.5281/zenodo.17050053 • {strings.tagline}
       </div>
     </footer>
   );

@@ -8,7 +8,6 @@ export const CONTACT_EMAIL = 'contact@ethnos.app';
 export const PRODUCER_NAME = 'Bruno Cruz';
 export const PRODUCER_AFFILIATION = 'PPGAS/MN – UFRJ';
 export const PRODUCER_PAGE = 'https://cruz.rio.br';
-export const PRODUCER_EMAIL = 'bruno@ethnos.app';
 export const SITE_REPOSITORY = 'https://github.com/bzuer/ethnos-app';
 export const API_REPOSITORY = 'https://github.com/bzuer/ethnos-api';
 export const SITE_OG_IMAGE_PATH = '/og-default.png';
