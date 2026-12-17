@@ -2,7 +2,7 @@
 
 ## Project
 
-**Ethnos Bibliography** (ethnos.app) — a Next.js 16 bibliographic discovery app for anthropology and sociology (en, pt, es), under the responsibility of Bruno Cruz. It creates nothing: it delivers structured bibliographic records from the Ethnos API as clean, evident pages, with the least computation possible. Every backend call is made server-side against the API's nginx at `127.0.0.1:1211`; client components reach it only through server actions. The app itself runs as Next on `localhost:1202`, published only through nginx on `:1212`.
+**Ethnos Bibliography** (ethnos.app) — a Next.js 16 bibliographic discovery app for anthropology and sociology (en, pt, es). It creates nothing: it delivers structured bibliographic records from the Ethnos API as clean, evident pages, with the least computation possible. Every backend call is made server-side against the API's nginx at `127.0.0.1:1211`; client components reach it only through server actions. The app itself runs as Next on `localhost:1202`, published only through nginx on `:1212`.
 
 **Guiding principle:** simple, clean, fluid. Prefer removing code to adding it; no defensive scaffolding that re-checks what cannot fail; no history in code or docs — git keeps it.
 
@@ -69,7 +69,7 @@ docs/concepts/                      Visual references (not rendered)
 
 - All source in English; user-facing strings only in `messages/*.json`, identical in structure across the three files. Counts use ICU plurals (`{count, plural, one {# work} other {# works}}`) and numbers are formatted for the page locale with `formatNumber(value, locale)`.
 - No comments in code or config. No inline CSS or JS; use the classes of `public/css/styles.css`.
-- **One name.** The project is *Ethnos Bibliography* (`SITE_NAME`: title template, metadata publisher, JSON-LD `Organization` and `WebSite`), *Ethnos* in running text, feminine in Portuguese (*a Ethnos*, *na Ethnos Bibliography*). Bruno Cruz is the person responsible: the controller in the legal texts and the copyright holder in `LICENSE`. `SITE_WORDMARK` (`ETHNOS_APP`) is the visual mark of the header and the footer, not a name. The footer's version is `package.json`'s (`layout.footer.frontendVersion` takes it as `{version}`).
+- **One name.** The project is *Ethnos Bibliography* (`SITE_NAME`: title template, metadata publisher, JSON-LD `Organization` and `WebSite`), *Ethnos* in running text, feminine in Portuguese (*a Ethnos*, *na Ethnos Bibliography*). The legal texts name no person and no postal address: the person responsible is *its producer* (*seu produtor*, *su productor*), the controller in the privacy notice, reached only through the contact addresses; `LICENSE` keeps its copyright holder. `SITE_WORDMARK` (`ETHNOS_APP`) is the visual mark of the header and the footer, not a name. The footer's version is `package.json`'s (`layout.footer.frontendVersion` takes it as `{version}`).
 - 2 spaces, semicolons, single quotes; PascalCase components, camelCase props and variables.
 - Conventional Commits (`feat:`, `fix:`, `perf:`, `docs:`, `chore:`), short, imperative, English.
 - `npm run lint` and `tsc` stay clean.

@@ -1,8 +1,8 @@
 # Termos de Uso
 
-**Vigência:** 16 de dezembro de 2026
+**Vigência:** 17 de dezembro de 2026
 
-Estes termos regem o uso da Ethnos Bibliography (ethnos.app), catálogo bibliográfico gratuito de antropologia e sociologia sob a responsabilidade de Bruno Cruz (Programa de Pós-Graduação em Antropologia Social, Museu Nacional, UFRJ, Quinta da Boa Vista, São Cristóvão, Rio de Janeiro – RJ, CEP 20940-040, Brasil). Ao usar o site, você os aceita; se não concordar com eles, não use o site.
+Estes termos regem o uso da Ethnos Bibliography (ethnos.app), catálogo bibliográfico gratuito de antropologia e sociologia sob a responsabilidade de seu produtor. Ao usar o site, você os aceita; se não concordar com eles, não use o site.
 
 ## O serviço
 
@@ -38,7 +38,7 @@ Sua lista e suas exportações são guardadas e geradas no seu navegador. A Ethn
 
 ## Disponibilidade e responsabilidade
 
-A Ethnos é oferecida no estado em que se encontra, sem garantia de exatidão, completude ou disponibilidade. Pode mudar, ser suspensa para manutenção ou encerrada sem aviso prévio. Na medida permitida pela lei, o responsável pela Ethnos Bibliography não responde por danos decorrentes do uso do site ou dos sites externos para os quais ele aponta. Nada nestes termos limita os direitos irrenunciáveis que a legislação de defesa do consumidor do seu país lhe assegura.
+A Ethnos é oferecida no estado em que se encontra, sem garantia de exatidão, completude ou disponibilidade. Pode mudar, ser suspensa para manutenção ou encerrada sem aviso prévio. Na medida permitida pela lei, o produtor da Ethnos Bibliography não responde por danos decorrentes do uso do site ou dos sites externos para os quais ele aponta. Nada nestes termos limita os direitos irrenunciáveis que a legislação de defesa do consumidor do seu país lhe assegura.
 
 ## Privacidade
 

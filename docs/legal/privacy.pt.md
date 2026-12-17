@@ -15,9 +15,7 @@ A Ethnos Bibliography (ethnos.app) é um catálogo bibliográfico gratuito e sem
 
 ## Quem é o responsável
 
-A Ethnos Bibliography está sob a responsabilidade de **Bruno Cruz**, controlador dos dados pessoais descritos neste aviso.
-
-**Endereço:** Programa de Pós-Graduação em Antropologia Social, Museu Nacional, UFRJ, Quinta da Boa Vista, São Cristóvão, Rio de Janeiro – RJ, CEP 20940-040, Brasil.
+A Ethnos Bibliography está sob a responsabilidade de seu produtor, controlador dos dados pessoais descritos neste aviso.
 
 - Proteção de dados e exercício de direitos: [privacy@ethnos.app](mailto:privacy@ethnos.app). Este endereço é também o canal de comunicação com o encarregado pelo tratamento de dados pessoais (LGPD, art. 41).
 - Dúvidas gerais e correções de registros bibliográficos: [contact@ethnos.app](mailto:contact@ethnos.app).
