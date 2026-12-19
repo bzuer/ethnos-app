@@ -144,6 +144,7 @@ edge (Cloudflare) → cloudflared → bot-help gateway 127.0.0.1:1200 → nginx 
                     nginx :1211 → API 127.0.0.1:1201
 ```
 
+- Production is `https://ethnos.app/`, on its own host. The development host runs the same unit and vhost, so its `:1212` answers with whatever was last built there: check what is published against `https://ethnos.app/`, never against a local port. A commit reaches production through `git push`, then `git pull` and `deploy` on the production host.
 - One **system** unit, `ethnos-app.service`, rendered from `scripts/systemd/ethnos-app.service` with the checkout owner as `User`, Node 20–24 from nvm (`NODE_BIN` overrides) and `ExecStart` running Next directly with a 2 GB heap (`--max-old-space-size=2048`: MariaDB and Redis share the production host). Ports, the heap and the Node path are baked in at install time, so a change to them needs `deploy` (or `systemd:install` + `restart`).
 - `deploy` stops the app for the build (nginx answers 502 meanwhile) because it deletes `.next`.
 - The app binds `-H localhost`, never `-H 127.0.0.1`: with an IP literal, Next treats its own locale rewrites as external and every English URL redirects to itself.
