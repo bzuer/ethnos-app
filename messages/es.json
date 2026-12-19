@@ -282,15 +282,13 @@
         "bibliographic": "Datos Bibliográficos",
         "abstract": "Resumen",
         "references": "Referencias",
-        "impact": "Impacto",
         "citedBy": "Citaciones",
         "files": "Archivos",
         "navLabel": "Secciones de la obra"
       },
-      "impact": {
-        "citationsPerYear": "Citas por año",
-        "citationSpan": "Intervalo de citas",
-        "highlyCited": "Altamente citado"
+      "citationYears": {
+        "caption": "Citas por año, {from}–{to}: {total} con fecha, como máximo {peak} en un año",
+        "year": "{year}: {count, plural, one {# cita} other {# citas}}"
       },
       "labels": {
         "id": "ID",
@@ -313,6 +311,7 @@
         "reviewedBy": "Reseñado por",
         "publisher": "Editorial",
         "language": "Idioma",
+        "funding": "Financiación",
         "citations": "Citas recibidas",
         "references": "Referencias citadas"
       }
@@ -460,7 +459,7 @@
     },
     "workDetail": {
       "title": "Detalles de la Obra",
-      "description": "Registro bibliográfico completo en Ethnos con autores, DOI e identificadores, resumen, citas, referencias, impacto y exportación BibTeX, RIS y APA.",
+      "description": "Registro bibliográfico completo en Ethnos con autores, DOI e identificadores, financiación, resumen, citas, referencias y exportación BibTeX, RIS y APA.",
       "keywords": "metadados, DOI, antropología, sociología, citas, Open Access"
     },
     "searchResults": {

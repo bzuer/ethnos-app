@@ -4,6 +4,7 @@ import { type IdentifierEntry, renderGroupedIdentifiers } from '@/components/com
 import SubjectLinks from '@/components/common/SubjectLinks';
 import ClientActions from './work-actions';
 import WorkCitationList from './WorkCitationList';
+import WorkCitationYears from './WorkCitationYears';
 import WorkContributorRows from './WorkContributorRows';
 import WorkSectionTabs from './WorkSectionTabs';
 import JsonLd from '@/components/common/JsonLd';
@@ -12,7 +13,7 @@ import { composeDescription } from '@/lib/meta-text';
 import { SITE_NAME, localeUrl } from '@/lib/site';
 import { buildBreadcrumbList, buildDoiIdentifier, withSitePublisher } from '@/lib/structured-data';
 import type { Locale } from '@/i18n/config';
-import { formatContributorName, formatMetadataAuthors, getWorkAbstractSnippet, groupContributorsByRole, groupContributorsByRoleSet, normalizeDoi, pickContributorEntries, pickContributorsByRole, sanitizeWorkAbstract, toRelatedWorkRow, workDoi } from '@/lib/works';
+import { countCitationsByYear, formatContributorName, formatMetadataAuthors, getWorkAbstractSnippet, groupContributorsByRole, groupContributorsByRoleSet, normalizeDoi, pickContributorEntries, pickContributorsByRole, sanitizeWorkAbstract, toRelatedWorkRow, workDoi } from '@/lib/works';
 import { buildIdentifierHref, identifierLabelKey, normalizeIdentifierKey } from '@/lib/identifiers';
 import { formatNumber } from '@/lib/format';
 import { notFound } from 'next/navigation';
@@ -189,49 +190,16 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
     .filter(Boolean)))
     .map((term) => ({ term }));
   const metrics = work?.metrics || {};
-  const authoritativeMetrics: any = work?.authoritative_metrics || {};
-  const citationMetrics: any = authoritativeMetrics?.citation_metrics || {};
+  const citationMetrics: any = work?.authoritative_metrics?.citation_metrics || {};
   const citingWorks = Number(citationMetrics?.unique_citing_works);
   const referencesMade = Number(citationMetrics?.total_references_made);
   const citationsTotal = Number.isFinite(citingWorks) && citingWorks > 0 ? citingWorks : (Number(metrics?.citation_count) || 0);
   const referencesTotal = Number.isFinite(referencesMade) && referencesMade > 0 ? referencesMade : (Number(metrics?.reference_count) || 0);
+  const citationYears = countCitationsByYear(citedBy, work?.year_range?.earliest);
+  const funders = Array.from(new Map<number, string>((Array.isArray(work?.funding) ? work.funding : [])
+    .filter((grant: any) => grant?.funder_id && grant?.funder_name)
+    .map((grant: any) => [grant.funder_id, String(grant.funder_name)])));
   const coins = buildCoins(work, locale, id);
-
-  const impactPanel = (() => {
-    const tm: any = authoritativeMetrics?.temporal_metrics || {};
-    const ii: any = authoritativeMetrics?.impact_indicators || {};
-    const perYear = Number(citationMetrics?.citations_per_year);
-    const firstYear = Number(tm?.first_citation_year) || null;
-    const latestYear = Number(tm?.latest_citation_year) || null;
-    const spanYears = Number(tm?.citation_span_years);
-    const highlyCited = typeof ii?.highly_cited === 'boolean' ? ii.highly_cited : null;
-    const hasImpact = (Number.isFinite(perYear) && perYear > 0) || (firstYear && latestYear) || highlyCited !== null;
-    if (!hasImpact) return null;
-    return (
-      <table className="data-table item-detail-table">
-        <tbody>
-          {Number.isFinite(perYear) && perYear > 0 ? (
-            <tr>
-              <th scope="row">{t('works.detail.impact.citationsPerYear')}</th>
-              <td className="field-value">{formatNumber(perYear, locale)}</td>
-            </tr>
-          ) : null}
-          {firstYear && latestYear ? (
-            <tr>
-              <th scope="row">{t('works.detail.impact.citationSpan')}</th>
-              <td className="field-value">{firstYear} - {latestYear}{Number.isFinite(spanYears) && spanYears > 0 ? ` (${formatNumber(spanYears, locale)})` : ''}</td>
-            </tr>
-          ) : null}
-          {highlyCited !== null ? (
-            <tr>
-              <th scope="row">{t('works.detail.impact.highlyCited')}</th>
-              <td className="field-value">{highlyCited ? t('common.values.yes') : t('common.values.no')}</td>
-            </tr>
-          ) : null}
-        </tbody>
-      </table>
-    );
-  })();
 
   const publicUrl = localeUrl(locale as Locale, `/works/${id}`);
   const jsonLd: Record<string, any> = withSitePublisher({
@@ -414,6 +382,19 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
                 <td className="field-value">{String(language).toUpperCase()}</td>
               </tr>
             ) : null}
+            {funders.length > 0 ? (
+              <tr>
+                <th scope="row">{t('works.detail.labels.funding')}</th>
+                <td className="field-value">
+                  {funders.map(([funderId, funderName], idx) => (
+                    <span key={funderId}>
+                      <LocaleLink className="action-link table-link" href={`/institutions/${funderId}`}>{funderName}</LocaleLink>
+                      {idx < funders.length - 1 ? ', ' : ''}
+                    </span>
+                  ))}
+                </td>
+              </tr>
+            ) : null}
             {citationsTotal > 0 ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.citations')}</th>
@@ -435,7 +416,6 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
         abstractLabel={t('works.detail.sections.abstract')}
         citationsLabel={t('works.detail.sections.citedBy')}
         referencesLabel={t('works.detail.sections.references')}
-        impactLabel={t('works.detail.sections.impact')}
         filesLabel={t('works.detail.sections.files')}
         abstract={(cleanedAbstract || workSubjects.length > 0) ? (
           <>
@@ -444,12 +424,14 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
           </>
         ) : null}
         citations={(citationsTotal > 0 || citedBy.length > 0) ? (
-          <WorkCitationList workId={id} kind="citations" initialItems={citedBy} total={citationsTotal} />
+          <>
+            <WorkCitationYears years={citationYears} />
+            <WorkCitationList workId={id} kind="citations" initialItems={citedBy} total={citationsTotal} />
+          </>
         ) : null}
         references={(referencesTotal > 0 || refs.length > 0) ? (
           <WorkCitationList workId={id} kind="references" initialItems={refs} total={referencesTotal} />
         ) : null}
-        impact={impactPanel}
         files={(
           <div className="tools-actions">
             <ClientActions workId={id} filename={exportFilename('work', work)} links={buildWorkAccessLinks(work)} listItem={toListItem(work)} />

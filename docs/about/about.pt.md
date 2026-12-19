@@ -13,7 +13,7 @@ A maior parte dos registros vem do Crossref, do OpenAlex e do OpenLibrary. Catá
 ## Funcionalidades
 
 - [Busque](/search) por texto e refine os resultados por autor, periódico, assunto, tipo, língua, ano, acesso aberto ou número de citações. Todo resultado é uma obra.
-- A página de uma obra lista cada contribuidor com seu papel (autor, editor, tradutor ou revisor), os dados da publicação e o resumo, as obras que ela cita e as que a citam, e links para onde o texto pode estar disponível.
+- A página de uma obra lista cada contribuidor com seu papel (autor, editor, tradutor ou revisor), os dados da publicação, o financiamento e o resumo, as obras que ela cita e as que a citam, e links para onde o texto pode estar disponível.
 - Pesquisadores, instituições e assuntos têm páginas com suas obras. A página de um pesquisador traz também seus identificadores ORCID e Lattes, quando conhecidos.
 - O [diretório de periódicos](/venues) ordena os periódicos do corpus. A página de cada periódico mostra sua cobertura, editora, indexação e os indicadores SJR, SNIP e CiteScore.
 - As obras que você salva na [sua lista](/lists) ficam no seu navegador. A lista, ou uma obra avulsa, pode ser exportada em BibTeX, RIS, APA (.docx) ou JSON.

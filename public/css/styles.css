@@ -591,6 +591,36 @@ a.action-btn {
     text-transform: uppercase;
 }
 
+.citation-years {
+    margin: var(--spacing-md) 0;
+}
+
+.citation-years svg {
+    display: block;
+    max-width: 100%;
+    height: 72px;
+    border-bottom: var(--border-thin) solid var(--border-gray);
+}
+
+.citation-years-slot {
+    fill: transparent;
+}
+
+.citation-years-bar {
+    fill: var(--primary-blue);
+}
+
+.citation-years g:hover .citation-years-slot {
+    fill: var(--document-white);
+}
+
+.citation-years figcaption {
+    padding-top: var(--spacing-sm);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--label-gray);
+}
+
 #network-container {
     width: 100%;
     height: 800px;

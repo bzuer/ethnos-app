@@ -13,7 +13,7 @@ La mayoría de los registros proviene de Crossref, OpenAlex y OpenLibrary. Los c
 ## Funciones
 
 - [Busca](/search) por texto y acota los resultados por autor, revista, materia, tipo, idioma, año, acceso abierto o número de citas. Cada resultado es una obra.
-- La página de una obra enumera a cada colaborador con su función (autor, editor, traductor o revisor), los datos de la publicación y el resumen, las obras que cita y las que la citan, y enlaces a donde el texto puede estar disponible.
+- La página de una obra enumera a cada colaborador con su función (autor, editor, traductor o revisor), los datos de la publicación, la financiación y el resumen, las obras que cita y las que la citan, y enlaces a donde el texto puede estar disponible.
 - Investigadores, instituciones y materias tienen páginas con sus obras. La página de un investigador da también sus identificadores ORCID y Lattes, cuando se conocen.
 - El [directorio de revistas](/venues) ordena las revistas del corpus. La página de cada revista muestra su cobertura, editorial, indexación y los indicadores SJR, SNIP y CiteScore.
 - Las obras que guardas en [tu lista](/lists) se quedan en tu navegador. La lista, o una sola obra, puede exportarse en BibTeX, RIS, APA (.docx) o JSON.
