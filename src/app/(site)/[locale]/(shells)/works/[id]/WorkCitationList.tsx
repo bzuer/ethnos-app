@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { WorkResultList } from '@/components/common/WorkResultItem';
 import { actGetWorkCitations, actGetWorkReferences } from '@/lib/actions';
-import { EMBEDDED_CITATIONS_LIMIT, formatMetadataAuthors } from '@/lib/works';
+import { formatMetadataAuthors } from '@/lib/works';
 
 type Props = {
   workId: string;
@@ -12,6 +12,8 @@ type Props = {
   initialItems: any[];
   total: number;
 };
+
+const EMBEDDED_LIMIT = 100;
 
 const idOf = (item: any) => (item?.id !== null && item?.id !== undefined ? String(item.id) : '');
 
@@ -21,7 +23,7 @@ export default function WorkCitationList({ workId, kind, initialItems, total }: 
   const [nextPage, setNextPage] = useState(kind === 'citations' ? 2 : 1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
-  const [exhausted, setExhausted] = useState(initialItems.length < EMBEDDED_CITATIONS_LIMIT);
+  const [exhausted, setExhausted] = useState(initialItems.length < EMBEDDED_LIMIT);
   const seenRef = useRef<Set<string>>(new Set(initialItems.map(idOf).filter(Boolean)));
 
   const labels = {

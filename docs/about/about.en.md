@@ -13,7 +13,7 @@ Most records come from Crossref, OpenAlex and OpenLibrary. Publishers' catalogue
 ## Features
 
 - [Search](/search) by text and narrow the results by author, journal, subject, type, language, year, open access or number of citations. Every result is a work.
-- A work's page lists each contributor with their role (author, editor, translator or reviewer), the publication details, funding and abstract, the works it cites and the works that cite it, and links to where the text may be available.
+- A work's page lists each contributor with their role (author, editor, translator or reviewer), the publication details, funding and abstract, the works it cites, the works that cite it and related works, and links to where the text may be available.
 - Researchers, institutions and subjects have pages listing their works. A researcher's page also gives their ORCID and Lattes identifiers when they are known.
 - The [journal directory](/venues) ranks the journals in the corpus. Each journal's page shows its coverage, publisher, indexing and SJR, SNIP and CiteScore indicators.
 - Works you save to [your list](/lists) stay in your browser. The list, or a single work, can be exported as BibTeX, RIS, APA (.docx) or JSON.

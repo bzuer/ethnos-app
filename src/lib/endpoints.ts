@@ -298,3 +298,11 @@ export const loadWork = cache(async (id: string) => {
   const metrics = metricsResult.status === 'fulfilled' ? unwrapData(metricsResult.value) : null;
   return metrics ? { ...work, authoritative_metrics: metrics } : work;
 });
+
+export async function loadRelatedWorks(id: string): Promise<any> {
+  try {
+    return unwrapData(await fetchJson<any>(`/works/${encodeURIComponent(id)}/related`));
+  } catch {
+    return null;
+  }
+}

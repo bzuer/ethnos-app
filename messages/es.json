@@ -282,12 +282,17 @@
         "bibliographic": "Datos Bibliográficos",
         "abstract": "Resumen",
         "references": "Referencias",
+        "related": "Relacionadas",
         "citedBy": "Citaciones",
         "files": "Archivos",
         "navLabel": "Secciones de la obra"
       },
+      "related": {
+        "co_citation": "Obras citadas junto con esta.",
+        "shared_references": "Obras que comparten referencias con esta."
+      },
       "citationYears": {
-        "caption": "Citas por año, {from}–{to}: {total} con fecha, como máximo {peak} en un año",
+        "caption": "Citas por año, {from}–{to}: {total, number} con fecha, como máximo {peak, number} en un año",
         "year": "{year}: {count, plural, one {# cita} other {# citas}}"
       },
       "labels": {

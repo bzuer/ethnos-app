@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import LocaleLink from '@/components/common/LocaleLink';
 import { type IdentifierEntry, renderGroupedIdentifiers } from '@/components/common/GroupedIdentifiers';
 import SubjectLinks from '@/components/common/SubjectLinks';
+import { WorkResultList } from '@/components/common/WorkResultItem';
 import ClientActions from './work-actions';
 import WorkCitationList from './WorkCitationList';
 import WorkCitationYears from './WorkCitationYears';
@@ -13,12 +14,12 @@ import { composeDescription } from '@/lib/meta-text';
 import { SITE_NAME, localeUrl } from '@/lib/site';
 import { buildBreadcrumbList, buildDoiIdentifier, withSitePublisher } from '@/lib/structured-data';
 import type { Locale } from '@/i18n/config';
-import { countCitationsByYear, formatContributorName, formatMetadataAuthors, getWorkAbstractSnippet, groupContributorsByRole, groupContributorsByRoleSet, normalizeDoi, pickContributorEntries, pickContributorsByRole, sanitizeWorkAbstract, toRelatedWorkRow, workDoi } from '@/lib/works';
+import { fillCitationYears, formatContributorName, formatMetadataAuthors, getWorkAbstractSnippet, groupContributorsByRole, groupContributorsByRoleSet, normalizeDoi, pickContributorEntries, pickContributorsByRole, sanitizeWorkAbstract, toRelatedWorkRow, workDoi } from '@/lib/works';
 import { buildIdentifierHref, identifierLabelKey, normalizeIdentifierKey } from '@/lib/identifiers';
 import { formatNumber } from '@/lib/format';
 import { notFound } from 'next/navigation';
 import { buildCoins, buildCitationMeta, formatPublicationDate, splitPages, workKind } from './work-detail';
-import { loadWork } from '@/lib/endpoints';
+import { loadRelatedWorks, loadWork } from '@/lib/endpoints';
 import { exportFilename } from '@/lib/entity-export';
 import { buildWorkAccessLinks, toListItem } from '@/lib/work-export';
 
@@ -119,7 +120,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function WorkDetailPage(props: { params: Promise<{ locale: string; id: string }> }) {
   const { id, locale } = await props.params;
-  const work = await loadWork(id);
+  const [work, related] = await Promise.all([loadWork(id), loadRelatedWorks(id)]);
   if (!work || !work.id) notFound();
   const t = await getTranslations({ locale });
   const contributorEntries = pickContributorEntries(work);
@@ -135,6 +136,18 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
     },
     unknownName: t('common.entities.authorUnknown'),
     corresponding: t('works.detail.labels.corresponding')
+  };
+  const listLabels = {
+    titleUnavailable: t('common.entities.titleUnavailable'),
+    authorUnknown: t('common.entities.authorUnknown'),
+    openAccess: t('common.meta.openAccess'),
+    addToList: t('common.actions.addToList'),
+    inList: t('common.actions.inList'),
+    removeFromList: t('common.actions.removeFromList'),
+    added: t('common.messages.added'),
+    itemRemoved: t('common.messages.itemRemoved'),
+    citedBy: t('common.meta.citedBy'),
+    references: t('common.meta.references')
   };
   const publication = work?.primary_publication || {};
   const year = work?.publication_year;
@@ -195,7 +208,8 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
   const referencesMade = Number(citationMetrics?.total_references_made);
   const citationsTotal = Number.isFinite(citingWorks) && citingWorks > 0 ? citingWorks : (Number(metrics?.citation_count) || 0);
   const referencesTotal = Number.isFinite(referencesMade) && referencesMade > 0 ? referencesMade : (Number(metrics?.reference_count) || 0);
-  const citationYears = countCitationsByYear(citedBy, work?.year_range?.earliest);
+  const citationYears = fillCitationYears(work?.authoritative_metrics?.temporal_metrics?.citations_by_year);
+  const relatedWorks = (related?.related_works || []).map(toRelatedWorkRow);
   const funders = Array.from(new Map<number, string>((Array.isArray(work?.funding) ? work.funding : [])
     .filter((grant: any) => grant?.funder_id && grant?.funder_name)
     .map((grant: any) => [grant.funder_id, String(grant.funder_name)])));
@@ -416,6 +430,7 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
         abstractLabel={t('works.detail.sections.abstract')}
         citationsLabel={t('works.detail.sections.citedBy')}
         referencesLabel={t('works.detail.sections.references')}
+        relatedLabel={t('works.detail.sections.related')}
         filesLabel={t('works.detail.sections.files')}
         abstract={(cleanedAbstract || workSubjects.length > 0) ? (
           <>
@@ -431,6 +446,12 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
         ) : null}
         references={(referencesTotal > 0 || refs.length > 0) ? (
           <WorkCitationList workId={id} kind="references" initialItems={refs} total={referencesTotal} />
+        ) : null}
+        related={relatedWorks.length > 0 ? (
+          <>
+            <p className="description">{t(`works.detail.related.${related.basis}`)}</p>
+            <WorkResultList items={relatedWorks} labels={listLabels} />
+          </>
         ) : null}
         files={(
           <div className="tools-actions">

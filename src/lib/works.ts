@@ -285,20 +285,13 @@ export function toRelatedWorkRow(raw: any) {
   };
 }
 
-export const EMBEDDED_CITATIONS_LIMIT = 100;
-
 const CITATION_YEARS_MINIMUM = 5;
 
-export function countCitationsByYear(citedBy: { publication_year: number | null }[], firstEditionYear: number | null | undefined) {
-  if (citedBy.length >= EMBEDDED_CITATIONS_LIMIT) return [];
-  const counts = new Map<number, number>();
-  citedBy.forEach(({ publication_year: year }) => {
-    if (year && year >= (firstEditionYear || 0)) counts.set(year, (counts.get(year) || 0) + 1);
-  });
-  if (counts.size < CITATION_YEARS_MINIMUM) return [];
-  const first = Math.min(...counts.keys());
-  const last = Math.max(...counts.keys());
-  return Array.from({ length: last - first + 1 }, (_, index) => ({ year: first + index, count: counts.get(first + index) || 0 }));
+export function fillCitationYears(series: { year: number; count: number }[] | null | undefined) {
+  if (!series || series.length < CITATION_YEARS_MINIMUM) return [];
+  const counts = new Map(series.map(({ year, count }) => [year, count]));
+  const first = series[0].year;
+  return Array.from({ length: series[series.length - 1].year - first + 1 }, (_, index) => ({ year: first + index, count: counts.get(first + index) || 0 }));
 }
 
 export function normalizePersonWorkItem(raw: any) {
