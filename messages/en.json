@@ -287,14 +287,6 @@
         "files": "Files",
         "navLabel": "Work sections"
       },
-      "related": {
-        "co_citation": "Works cited together with this one.",
-        "shared_references": "Works that share references with this one."
-      },
-      "citationYears": {
-        "caption": "Citations by year, {from}–{to}: {total, number} dated, at most {peak, number} in a year",
-        "year": "{year}: {count, plural, one {# citation} other {# citations}}"
-      },
       "labels": {
         "id": "ID",
         "authors": "Authors",

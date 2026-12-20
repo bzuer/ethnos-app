@@ -285,15 +285,6 @@ export function toRelatedWorkRow(raw: any) {
   };
 }
 
-const CITATION_YEARS_MINIMUM = 5;
-
-export function fillCitationYears(series: { year: number; count: number }[] | null | undefined) {
-  if (!series || series.length < CITATION_YEARS_MINIMUM) return [];
-  const counts = new Map(series.map(({ year, count }) => [year, count]));
-  const first = series[0].year;
-  return Array.from({ length: series[series.length - 1].year - first + 1 }, (_, index) => ({ year: first + index, count: counts.get(first + index) || 0 }));
-}
-
 export function normalizePersonWorkItem(raw: any) {
   return {
     ...raw,
