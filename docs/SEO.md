@@ -237,7 +237,12 @@ The audit requires the six search Disallow lines. There are no per-locale robots
 - Entity detail pages render on request; `?page=N` on persons, venues, institutions and subjects is
   read from the query string, and the canonical keeps `?page=N`. In production nginx answers the
   `/en` 308 before the application.
-- Maintenance mode returns 503 with `Retry-After`, which Google treats as temporary.
+- Maintenance mode answers every page, `/maintenance` included, with the localized maintenance page,
+  **503**, `Retry-After: 3600` and `Cache-Control: no-store`. Google treats the outage as temporary,
+  keeps the indexed URLs and ignores the body of a 5xx, its `noindex` and canonical included, and no
+  cache keeps the page. `robots.txt`, the sitemaps and the assets bypass it and keep answering 200,
+  because Google reads a 503 `robots.txt` as a block on all crawling. Google advises a 503 for a day
+  or two at most: past that, indexed URLs start to drop.
 
 ## Response headers
 
@@ -280,6 +285,8 @@ while the submitted URLs stay on `https://ethnos.app`.
 On production the hourly `ethnos-indexnow.timer` runs `--section all --new --limit 10000`. It is
 installed by `scripts/manage.sh systemd:install` (and so by every `deploy`) only when
 `INDEXNOW_AUTOSUBMIT=1` is set in `/etc/next-frontend.env` — set it on the production host only.
+While maintenance is on, its runs are skipped (`ConditionPathExists=!` on the maintenance drop-in),
+so no URL answering 503 is announced and the pending ones go out at the first run after it.
 
 Google retired sitemap ping in 2023, does not consume IndexNow and restricts its Indexing API to
 job postings and livestreams, so there is no Google step: the domain is verified by a DNS TXT record

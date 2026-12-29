@@ -15,9 +15,7 @@ export default function proxy(request: NextRequest) {
   if (shouldBypassIntl(pathname)) return NextResponse.next();
   const pathLocale = extractLocaleFromPath(pathname);
   const resolvedLocale = pathLocale ?? detectPreferredLocale(request);
-  if (isMaintenanceMode() && !isMaintenanceTarget(pathname)) {
-    return buildMaintenanceResponse(request, resolvedLocale);
-  }
+  if (isMaintenanceMode()) return buildMaintenanceResponse(request, resolvedLocale);
   const barePath = pathLocale ? stripLocale(pathname) : pathname;
   if (pathLocale === defaultLocale) {
     return canonicalRedirect(request, barePath);
@@ -70,11 +68,6 @@ function negotiatedRedirect(request: NextRequest, locale: Locale) {
   response.headers.set('Cache-Control', 'private, no-store');
   response.headers.set('Vary', 'Cookie, Accept-Language');
   return response;
-}
-
-function isMaintenanceTarget(pathname: string) {
-  if (pathname === '/maintenance' || pathname.startsWith('/maintenance/')) return true;
-  return locales.some((locale) => pathname === `/${locale}/maintenance` || pathname.startsWith(`/${locale}/maintenance/`));
 }
 
 function buildMaintenanceResponse(request: NextRequest, locale: Locale) {

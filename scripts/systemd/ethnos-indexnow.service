@@ -2,6 +2,7 @@
 Description=Ethnos Bibliography IndexNow submission of new and changed URLs
 After=network-online.target nginx.service ethnos-app.service
 Wants=network-online.target
+ConditionPathExists=!/etc/systemd/system/ethnos-app.service.d/maintenance.conf
 
 [Service]
 Type=oneshot
