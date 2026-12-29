@@ -231,7 +231,7 @@ write_list() {
 cmd_lists() {
   write_list top_works.xml TopWorks works 'select id from works where citation_count >= 10 order by rand() limit 50000'
   write_list top_venues.xml TopVenues venues 'select id from venues order by total_score desc, id limit 50000'
-  write_list top_persons.xml TopPersons persons 'select id from persons order by h_index desc, total_citations desc, id limit 50000'
+  write_list top_persons.xml TopPersons persons 'select id from persons where profile_hidden = 0 order by h_index desc, total_citations desc, id limit 50000'
 }
 
 cmd_seo() {

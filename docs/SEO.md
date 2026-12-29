@@ -156,7 +156,7 @@ file holds up to 50,000 resources.
 | `recent` | every work added in the last 90 days, newest first, up to 50,000 works | `listRecentlyAddedWorks` → `/works?sort_by=id&sort_order=DESC` | the work's `added_to_database` |
 | `works` | 50,000 random works among those cited at least 10 times | `public/xml-list/top_works.xml` | none |
 | `venues` | the 50,000 best venues by `total_score` | `public/xml-list/top_venues.xml` | none |
-| `persons` | the 50,000 best persons by h-index, then citations | `public/xml-list/top_persons.xml` | none |
+| `persons` | the 50,000 best persons with a public profile (`profile_hidden = 0`) by h-index, then citations | `public/xml-list/top_persons.xml` | none |
 
 - **Why `recent` exists.** The curated lists are regenerated on demand and do not change between
   regenerations, while the corpus grows by thousands of works a day in bursts; the home page draws
@@ -177,6 +177,9 @@ file holds up to 50,000 resources.
   persons best-first, works a new random draw on every run. Commit the result; merged or deleted
   records keep their id in the file and answer 404 until the next run. After regenerating, run the
   audit: its `sitemap targets` group requests a sample of every section.
+  The persons query skips persons without a public profile (`persons.profile_hidden = 1`). Until the
+  database has that column the run stops at the persons list and leaves that file untouched. Rerun it
+  after a person is hidden: their id otherwise stays in the committed list and answers 404.
 - **Documentation is listed only while it has content.** `listDocPages()` skips chapters whose source
   file is empty (they answer 404), so the sitemap never advertises a blank page, and the section being
   unlinked from the chrome means the sitemap is its only discovery path while it is published.
