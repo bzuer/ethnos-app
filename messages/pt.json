@@ -74,7 +74,6 @@
       "yearTo": "Ano até",
       "language": "Idioma",
       "openAccess": "Open Access",
-      "list": "Lista",
       "pagination": "Paginação"
     },
     "placeholders": {
@@ -247,7 +246,6 @@
       "femaleShare": "Participação feminina na autoria",
       "impact": "Impacto",
       "impactFactor": "Fator de impacto",
-      "openAccess": "Open Access",
       "indexedScopus": "Scopus",
       "doaj": "DOAJ"
     },
@@ -353,7 +351,7 @@
     }
   },
   "lists": {
-    "title": "Minha Lista",
+    "title": "Lista de leitura",
     "savedItems": "Itens salvos",
     "export": "Exportar",
     "emptyStateTitle": "Sua lista pessoal está vazia.",
@@ -367,8 +365,7 @@
     "goHome": "Voltar para o início"
   },
   "maintenance": {
-    "title": "Manutenção programada",
-    "heading": "Voltamos em instantes",
+    "heading": "Manutenção programada",
     "info": "Estado",
     "description": "A Ethnos está temporariamente fora do ar para uma manutenção no catálogo. A busca, os periódicos e as listas pessoais retornam assim que o serviço for concluído.",
     "tryAgain": "Tente novamente em alguns minutos. As listas salvas no seu navegador não são afetadas.",
@@ -470,7 +467,7 @@
       "keywords": "busca global, obras, autores, pesquisa bibliográfica"
     },
     "lists": {
-      "title": "Minha Lista",
+      "title": "Lista de leitura",
       "description": "Lista de leitura pessoal na Ethnos: salve obras durante a navegação e exporte as referências em BibTeX, RIS ou APA para seu gerenciador.",
       "keywords": "lista de leitura, exportação bibliográfica, BibTeX, RIS, referências"
     },
@@ -677,7 +674,7 @@
         "description": "Percorrer periódicos e coleções de livros indexados."
       },
       "lists": {
-        "name": "Minha lista",
+        "name": "Lista de leitura",
         "shortName": "Lista",
         "description": "Abrir a lista pessoal de leitura e exportar referências."
       }

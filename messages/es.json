@@ -74,7 +74,6 @@
       "yearTo": "Año hasta",
       "language": "Idioma",
       "openAccess": "Open Access",
-      "list": "Lista",
       "pagination": "Paginación"
     },
     "placeholders": {
@@ -201,7 +200,7 @@
     "textLegend": "Búsqueda Textual",
     "tipsHeading": "Consejos",
     "tipMultiple": "Todas las palabras son obligatorias: antropología cultura ritual",
-    "tipEmpty": "Deje el término vacío para navegar solo con filtros."
+    "tipEmpty": "Deja el término vacío para navegar solo con filtros."
   },
   "results": {
     "title": "Resultados de la Búsqueda",
@@ -214,10 +213,10 @@
     "activeFiltersHeading": "Filtros activos",
     "removeFilter": "Quitar {label}",
     "clearAllFilters": "Limpiar todos los filtros",
-    "startPrompt": "Escriba un término o utilice los filtros para iniciar una búsqueda.",
-    "startPromptTip": "También puede dejar el término vacío y filtrar por autor, revista, año o tema.",
-    "noResults": "No se encontraron resultados para su búsqueda.",
-    "noResultsTip": "Intente con términos diferentes o verifique la ortografía."
+    "startPrompt": "Escribe un término o usa los filtros para iniciar una búsqueda.",
+    "startPromptTip": "También puedes dejar el término vacío y filtrar por autor, revista, año o tema.",
+    "noResults": "No se encontraron resultados para tu búsqueda.",
+    "noResultsTip": "Prueba con otros términos o revisa la ortografía."
   },
   "venues": {
     "title": "Revistas",
@@ -247,7 +246,6 @@
       "femaleShare": "Participación femenina en la autoría",
       "impact": "Impacto",
       "impactFactor": "Factor de impacto",
-      "openAccess": "Open Access",
       "indexedScopus": "Indexada en Scopus",
       "doaj": "Indexada en DOAJ"
     },
@@ -353,7 +351,7 @@
     }
   },
   "lists": {
-    "title": "Mi Lista",
+    "title": "Lista de lectura",
     "savedItems": "Elementos guardados",
     "export": "Exportar",
     "emptyStateTitle": "Tu lista personal está vacía.",
@@ -367,10 +365,9 @@
     "goHome": "Volver al inicio"
   },
   "maintenance": {
-    "title": "Mantenimiento programado",
-    "heading": "Volvemos en unos minutos",
+    "heading": "Mantenimiento programado",
     "info": "Estado",
-    "description": "Ethnos está temporalmente fuera de servicio mientras realizamos mantenimiento sobre el catálogo. La búsqueda, las revistas y las listas personales volverán en cuanto termine el trabajo.",
+    "description": "Ethnos está temporalmente fuera de servicio por mantenimiento del catálogo. La búsqueda, las revistas y las listas personales volverán en cuanto termine el trabajo.",
     "tryAgain": "Vuelve a intentarlo en unos minutos. Las listas guardadas en tu navegador no se ven afectadas.",
     "contact": "Si la página sigue sin estar disponible, escribe al proyecto a"
   },
@@ -470,8 +467,8 @@
       "keywords": "búsqueda global, obras, autores, investigación bibliográfica"
     },
     "lists": {
-      "title": "Mi Lista",
-      "description": "Lista de lectura personal en Ethnos: guarde obras mientras navega y exporte las referencias en BibTeX, RIS o APA para su gestor bibliográfico.",
+      "title": "Lista de lectura",
+      "description": "Lista de lectura personal en Ethnos: guarda obras mientras navegas y exporta las referencias en BibTeX, RIS o APA para tu gestor bibliográfico.",
       "keywords": "lista de lectura, exportación bibliográfica, BibTeX, RIS, referencias"
     },
     "persons": {
@@ -566,7 +563,7 @@
     "worksHeading": "Obras",
     "authorsHeading": "Autores relacionados",
     "seeAllWorks": "{count, plural, one {Ver # obra} other {Ver las # obras}}",
-    "startPrompt": "Escriba un término para buscar obras y descubrir autores relacionados.",
+    "startPrompt": "Escribe un término para buscar obras y descubrir autores relacionados.",
     "noResults": "No se encontraron obras para este término.",
     "submit": "Buscar"
   },
@@ -677,7 +674,7 @@
         "description": "Explorar revistas y colecciones de libros indexadas."
       },
       "lists": {
-        "name": "Mi lista",
+        "name": "Lista de lectura",
         "shortName": "Lista",
         "description": "Abrir la lista personal de lectura y exportar referencias."
       }

@@ -74,7 +74,6 @@
       "yearTo": "Year to",
       "language": "Language",
       "openAccess": "Open Access",
-      "list": "List",
       "pagination": "Pagination"
     },
     "placeholders": {
@@ -247,7 +246,6 @@
       "femaleShare": "Female authorship share",
       "impact": "Impact",
       "impactFactor": "Impact factor",
-      "openAccess": "Open Access",
       "indexedScopus": "Scopus indexed",
       "doaj": "DOAJ indexed"
     },
@@ -353,7 +351,7 @@
     }
   },
   "lists": {
-    "title": "My List",
+    "title": "Reading list",
     "savedItems": "Saved items",
     "export": "Export",
     "emptyStateTitle": "Your personal list is empty.",
@@ -367,11 +365,10 @@
     "goHome": "Back to home"
   },
   "maintenance": {
-    "title": "Scheduled Maintenance",
-    "heading": "We will be right back",
+    "heading": "Scheduled Maintenance",
     "info": "Status",
-    "description": "Ethnos is temporarily offline while we perform maintenance on the catalog. Search, journals, and reading lists will return as soon as the work is done.",
-    "tryAgain": "Please retry in a few minutes. Saved lists in your browser are not affected.",
+    "description": "Ethnos is temporarily offline for maintenance of the catalog. Search, journals, and reading lists will return as soon as the work is done.",
+    "tryAgain": "Retry in a few minutes. Saved lists in your browser are not affected.",
     "contact": "If the page stays unavailable, write to the project at"
   },
   "institutions": {
@@ -470,7 +467,7 @@
       "keywords": "global search, works, authors, bibliographic research"
     },
     "lists": {
-      "title": "My List",
+      "title": "Reading list",
       "description": "Personal reading list in Ethnos: save works while browsing and export the references in BibTeX, RIS or APA format for your citation manager.",
       "keywords": "reading list, bibliography export, BibTeX, RIS, references"
     },
@@ -501,7 +498,7 @@
     },
     "maintenance": {
       "title": "Maintenance",
-      "description": "Ethnos Bibliography is temporarily offline for scheduled maintenance. The anthropology and sociology catalog will be back shortly; please retry soon.",
+      "description": "Ethnos Bibliography is temporarily offline for scheduled maintenance. The anthropology and sociology catalog will be back shortly; retry in a few minutes.",
       "keywords": "maintenance, scheduled downtime, Ethnos Bibliography"
     },
     "breadcrumbs": {
@@ -677,7 +674,7 @@
         "description": "Browse indexed journals and book series."
       },
       "lists": {
-        "name": "My list",
+        "name": "Reading list",
         "shortName": "List",
         "description": "Open the personal reading list and export references."
       }
