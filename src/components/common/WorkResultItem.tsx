@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import LocaleLink from '@/components/common/LocaleLink';
 import ListToggleBadge from '@/components/common/ListToggleBadge';
 import { formatNumber } from '@/lib/format';
@@ -13,23 +13,8 @@ import {
 } from '@/lib/works';
 import { toListItem } from '@/lib/work-export';
 
-export type WorkResultLabels = {
-  titleUnavailable: string;
-  authorUnknown: string;
-  openAccess: string;
-  addToList: string;
-  inList: string;
-  removeFromList: string;
-  added: string;
-  itemRemoved: string;
-  citedBy: string;
-  references: string;
-  emptyState?: string;
-};
-
 type WorkResultItemProps = {
   item: any;
-  labels: WorkResultLabels;
   showVenue?: boolean;
   showAuthors?: boolean;
   titleMaxLength?: number;
@@ -40,20 +25,20 @@ const Separator = () => <span className="meta-separator" aria-hidden="true">•<
 
 export function WorkResultItem({
   item,
-  labels,
   showVenue = true,
   showAuthors = true,
   titleMaxLength = 0,
   pickAuthors
 }: WorkResultItemProps) {
+  const t = useTranslations('common');
   const locale = useLocale();
   const id = item?.id ?? null;
   const rawTitle = item?.title || '';
   const displayTitle = titleMaxLength > 0 && rawTitle.length > titleMaxLength
     ? `${rawTitle.slice(0, titleMaxLength)}…`
-    : (rawTitle || labels.titleUnavailable);
+    : (rawTitle || t('entities.titleUnavailable'));
   const openAccess = isWorkOpenAccess(item);
-  const authors = (pickAuthors ? pickAuthors(item) : formatMetadataAuthors(item)) || labels.authorUnknown;
+  const authors = (pickAuthors ? pickAuthors(item) : formatMetadataAuthors(item)) || t('entities.authorUnknown');
   const role = item?.authorship?.role && item.authorship.role !== 'AUTHOR' ? String(item.authorship.role) : '';
   const type = formatMetadataType(item?.type || '');
   const venue = showVenue ? formatMetadataVenue(item, 35) : '';
@@ -63,29 +48,25 @@ export function WorkResultItem({
   const referencesCount = Number(item?.references_count);
   const openAccessHref = openAccess ? getWorkOpenAccessDoiUrl(item) : '';
   const metaParts: ReactNode[] = [];
-  if (showAuthors) metaParts.push(<span className="result-authors">{authors}</span>);
-  if (role) metaParts.push(<span className="result-type">{role}</span>);
-  if (type) metaParts.push(<span className="result-type">{type}</span>);
-  if (venue) metaParts.push(<span className="result-venue">{venue}</span>);
-  if (year) metaParts.push(<span className="result-year">{year}</span>);
-  if (Number.isFinite(citedByCount) && citedByCount > 0) metaParts.push(<span className="result-cited">{labels.citedBy}: {formatNumber(citedByCount, locale)}</span>);
-  if (Number.isFinite(referencesCount) && referencesCount > 0) metaParts.push(<span className="result-refs">{labels.references}: {formatNumber(referencesCount, locale)}</span>);
+  if (showAuthors) metaParts.push(authors);
+  if (role) metaParts.push(role);
+  if (type) metaParts.push(type);
+  if (venue) metaParts.push(venue);
+  if (year) metaParts.push(year);
+  if (Number.isFinite(citedByCount) && citedByCount > 0) metaParts.push(`${t('meta.citedBy')}: ${formatNumber(citedByCount, locale)}`);
+  if (Number.isFinite(referencesCount) && referencesCount > 0) metaParts.push(`${t('meta.references')}: ${formatNumber(referencesCount, locale)}`);
   return (
     <li className="result-item">
       <h3 className="result-title">
-        {id ? (
-          <LocaleLink className="result-link" href={`/works/${id}`}>{displayTitle}</LocaleLink>
-        ) : (
-          <span className="field-value">{displayTitle}</span>
-        )}
+        {id ? <LocaleLink className="result-link" href={`/works/${id}`}>{displayTitle}</LocaleLink> : displayTitle}
       </h3>
       <p className="result-meta">
         {openAccess ? (
           <>
             {openAccessHref ? (
-              <a className="badge open-acess badge-link" href={openAccessHref} target="_blank" rel="noopener noreferrer">{labels.openAccess}</a>
+              <a className="badge open-access badge-link" href={openAccessHref} target="_blank" rel="noopener noreferrer">{t('meta.openAccess')}</a>
             ) : (
-              <span className="badge open-acess">{labels.openAccess}</span>
+              <span className="badge open-access">{t('meta.openAccess')}</span>
             )}
             {metaParts.length ? <Separator /> : null}
           </>
@@ -93,7 +74,7 @@ export function WorkResultItem({
         {metaParts.map((part, idx) => (
           <Fragment key={idx}>
             {idx > 0 ? <Separator /> : null}
-            {part}
+            <span className="result-field">{part}</span>
           </Fragment>
         ))}
       </p>
@@ -101,7 +82,7 @@ export function WorkResultItem({
         <p className="result-meta result-badges">
           <ListToggleBadge
             item={{ ...toListItem(item), id }}
-            labels={{ add: labels.addToList, inList: labels.inList, remove: labels.removeFromList, added: labels.added, removed: labels.itemRemoved }}
+            labels={{ add: t('actions.addToList'), inList: t('actions.inList'), remove: t('actions.removeFromList'), added: t('messages.added'), removed: t('messages.itemRemoved') }}
           />
         </p>
       ) : null}
@@ -110,19 +91,17 @@ export function WorkResultItem({
   );
 }
 
-type WorkResultListProps = Omit<WorkResultItemProps, 'item'> & { items: any[] };
+type WorkResultListProps = Omit<WorkResultItemProps, 'item'> & { items: any[]; emptyLabel?: string };
 
-export function WorkResultList({ items, labels, ...itemProps }: WorkResultListProps) {
+export function WorkResultList({ items, emptyLabel, ...itemProps }: WorkResultListProps) {
   if (!items || items.length === 0) {
-    return <div className="no-results"><p>{labels.emptyState || ''}</p></div>;
+    return emptyLabel ? <div className="empty-state"><p>{emptyLabel}</p></div> : null;
   }
   return (
     <ul className="results-list">
       {items.map((item: any, idx: number) => (
-        <WorkResultItem key={item?.id ?? idx} item={item} labels={labels} {...itemProps} />
+        <WorkResultItem key={item?.id ?? idx} item={item} {...itemProps} />
       ))}
     </ul>
   );
 }
-
-export default WorkResultItem;

@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import LocaleLink from '@/components/common/LocaleLink';
+import Pagination from '@/components/common/Pagination';
 import SectionTabs, { type SectionTabDescriptor } from '@/components/common/SectionTabs';
 import EntityTools from '@/components/common/EntityTools';
 import { exportFilename } from '@/lib/entity-export';
@@ -98,18 +98,6 @@ export default async function InstitutionDetailPage(props: { params: Promise<{ l
   const altNames: string[] = Array.isArray(institution?.names?.alternative_names) ? institution.names.alternative_names.filter(Boolean) : [];
   const byType: any[] = Array.isArray(institution?.production_summary?.by_work_type) ? institution.production_summary.by_work_type : [];
   const trend: any[] = Array.isArray(institution?.production_summary?.publication_trend) ? institution.production_summary.publication_trend : [];
-  const relatedLabels = {
-    titleUnavailable: t('common.entities.titleUnavailable'),
-    authorUnknown: t('common.entities.authorUnknown'),
-    openAccess: t('common.meta.openAccess'),
-    addToList: t('common.actions.addToList'),
-    inList: t('common.actions.inList'),
-    removeFromList: t('common.actions.removeFromList'),
-    added: t('common.messages.added'),
-    itemRemoved: t('common.messages.itemRemoved'),
-    citedBy: t('common.meta.citedBy'),
-    references: t('common.meta.references')
-  };
 
   const canonical = localeUrl(locale as Locale, `/institutions/${id}`);
   const jsonLd: Record<string, any> = withSitePublisher({
@@ -130,20 +118,6 @@ export default async function InstitutionDetailPage(props: { params: Promise<{ l
   if (city || country) jsonLd.location = { '@type': 'Place', address: [city, country].filter(Boolean).join(', ') };
 
   const pageHref = (target: number) => `/institutions/${id}${target > 1 ? `?page=${target}` : ''}`;
-  const paginationNav = (
-    <nav className="pagination-nav" aria-label={t('common.labels.pagination')}>
-      {page > 1 ? (
-        <LocaleLink className="pagination-btn btn-negative" href={pageHref(Math.max(1, page - 1))}>{t('common.actions.previous')}</LocaleLink>
-      ) : (
-        <button type="button" className="pagination-btn btn-negative" disabled>{t('common.actions.previous')}</button>
-      )}
-      {pagination?.hasNext ? (
-        <LocaleLink className="pagination-btn btn-positive" href={pageHref(page + 1)}>{t('common.actions.next')}</LocaleLink>
-      ) : (
-        <button type="button" className="pagination-btn btn-positive" disabled>{t('common.actions.next')}</button>
-      )}
-    </nav>
-  );
 
   const tabs: SectionTabDescriptor[] = [
     affiliated ? {
@@ -151,25 +125,25 @@ export default async function InstitutionDetailPage(props: { params: Promise<{ l
       label: t('institutions.sections.recent'),
       content: (
         <>
-          <WorkResultList items={works} labels={{ ...relatedLabels, emptyState: t('institutions.empty.recent') }} />
-          {works.length > 0 ? paginationNav : null}
+          <WorkResultList items={works} emptyLabel={t('institutions.empty.recent')} />
+          {works.length > 0 ? <Pagination previous={page > 1 ? pageHref(page - 1) : undefined} next={pagination?.hasNext ? pageHref(page + 1) : undefined} /> : null}
         </>
       )
     } : null,
     affiliated ? {
       key: 'prominent',
       label: t('institutions.sections.prominent'),
-      content: <WorkResultList items={prominentWorks} labels={{ ...relatedLabels, emptyState: t('institutions.empty.prominent') }} />
+      content: <WorkResultList items={prominentWorks} emptyLabel={t('institutions.empty.prominent')} />
     } : null,
     affiliated ? {
       key: 'first',
       label: t('institutions.sections.first'),
-      content: <WorkResultList items={firstWorks} labels={{ ...relatedLabels, emptyState: t('institutions.empty.first') }} />
+      content: <WorkResultList items={firstWorks} emptyLabel={t('institutions.empty.first')} />
     } : null,
     fundedCount > 0 ? {
       key: 'funded',
       label: t('institutions.sections.funded'),
-      content: <WorkResultList items={fundedWorks} labels={{ ...relatedLabels, emptyState: t('institutions.empty.funded') }} />
+      content: <WorkResultList items={fundedWorks} emptyLabel={t('institutions.empty.funded')} />
     } : null,
     (byType.length > 0 || trend.length > 0) ? {
       key: 'production',
@@ -182,7 +156,7 @@ export default async function InstitutionDetailPage(props: { params: Promise<{ l
                 {byType.map((row: any, idx: number) => (
                   <tr key={`type-${idx}`}>
                     <th scope="row">{String(row?.type || '').toUpperCase()}</th>
-                    <td className="field-value">{formatNumber(Number(row?.works_count) || 0, locale)}</td>
+                    <td>{formatNumber(Number(row?.works_count) || 0, locale)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -194,7 +168,7 @@ export default async function InstitutionDetailPage(props: { params: Promise<{ l
                 {trend.map((row: any, idx: number) => (
                   <tr key={`trend-${idx}`}>
                     <th scope="row">{row?.year}</th>
-                    <td className="field-value">{formatNumber(Number(row?.works_count) || 0, locale)}</td>
+                    <td>{formatNumber(Number(row?.works_count) || 0, locale)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -221,96 +195,96 @@ export default async function InstitutionDetailPage(props: { params: Promise<{ l
 
       <section aria-labelledby="institution-info">
         <h2 className="title-section" id="institution-info">{t('institutions.detail.data')}</h2>
-        <table className="data-table item-detail-table" id="institution-details">
+        <table className="data-table item-detail-table">
           <tbody>
             {type ? (
               <tr>
                 <th scope="row">{t('institutions.detail.type')}</th>
-                <td className="field-value">{String(type).toUpperCase()}{status ? ` (${status})` : ''}</td>
+                <td>{String(type).toUpperCase()}{status ? ` (${status})` : ''}</td>
               </tr>
             ) : null}
             {city || country ? (
               <tr>
                 <th scope="row">{t('institutions.detail.country')}</th>
-                <td className="field-value">{[city, country ? String(country).toUpperCase() : ''].filter(Boolean).join(', ')}</td>
+                <td>{[city, country ? String(country).toUpperCase() : ''].filter(Boolean).join(', ')}</td>
               </tr>
             ) : null}
             {typeof worksCount === 'number' ? (
               <tr>
                 <th scope="row">{t('institutions.detail.works')}</th>
-                <td className="field-value">{formatNumber(worksCount, locale)}</td>
+                <td>{formatNumber(worksCount, locale)}</td>
               </tr>
             ) : null}
             {typeof researchers === 'number' && researchers > 0 ? (
               <tr>
                 <th scope="row">{t('institutions.detail.researchers')}</th>
-                <td className="field-value">{formatNumber(researchers, locale)}</td>
+                <td>{formatNumber(researchers, locale)}</td>
               </tr>
             ) : null}
             {typeof citations === 'number' && citations > 0 ? (
               <tr>
                 <th scope="row">{t('institutions.detail.citations')}</th>
-                <td className="field-value">{formatNumber(citations, locale)}</td>
+                <td>{formatNumber(citations, locale)}</td>
               </tr>
             ) : null}
             {typeof hIndex === 'number' && hIndex > 0 ? (
               <tr>
                 <th scope="row">{t('institutions.detail.hIndex')}</th>
-                <td className="field-value">{formatNumber(hIndex, locale)}</td>
+                <td>{formatNumber(hIndex, locale)}</td>
               </tr>
             ) : null}
             {typeof i10 === 'number' && i10 > 0 ? (
               <tr>
                 <th scope="row">{t('institutions.detail.i10Index')}</th>
-                <td className="field-value">{formatNumber(i10, locale)}</td>
+                <td>{formatNumber(i10, locale)}</td>
               </tr>
             ) : null}
             {firstYear && latestYear ? (
               <tr>
                 <th scope="row">{t('institutions.detail.coverage')}</th>
-                <td className="field-value">{firstYear} - {latestYear}</td>
+                <td>{firstYear}-{latestYear}</td>
               </tr>
             ) : null}
             {fundedCount > 0 ? (
               <tr>
                 <th scope="row">{t('institutions.detail.fundedWorks')}</th>
-                <td className="field-value">{formatNumber(fundedCount, locale)}{grants > 0 ? ` (${t('institutions.detail.grants')}: ${formatNumber(grants, locale)})` : ''}</td>
+                <td>{formatNumber(fundedCount, locale)}{grants > 0 ? ` (${t('institutions.detail.grants')}: ${formatNumber(grants, locale)})` : ''}</td>
               </tr>
             ) : null}
             {rorId ? (
               <tr>
                 <th scope="row">{t('institutions.detail.ror')}</th>
-                <td className="field-value"><a className="action-link table-link" href={buildIdentifierHref('ror', rorId, 'institution') || undefined} target="_blank" rel="noopener noreferrer">{rorId}</a></td>
+                <td><a className="table-link" href={buildIdentifierHref('ror', rorId, 'institution') || undefined} target="_blank" rel="noopener noreferrer">{rorId}</a></td>
               </tr>
             ) : null}
             {gridId ? (
               <tr>
                 <th scope="row">{t('institutions.detail.grid')}</th>
-                <td className="field-value">{gridId}</td>
+                <td>{gridId}</td>
               </tr>
             ) : null}
             {wikidataId ? (
               <tr>
                 <th scope="row">{t('institutions.detail.wikidata')}</th>
-                <td className="field-value"><a className="action-link table-link" href={buildIdentifierHref('wikidata', wikidataId, 'institution') || undefined} target="_blank" rel="noopener noreferrer">{wikidataId}</a></td>
+                <td><a className="table-link" href={buildIdentifierHref('wikidata', wikidataId, 'institution') || undefined} target="_blank" rel="noopener noreferrer">{wikidataId}</a></td>
               </tr>
             ) : null}
             {openalexId ? (
               <tr>
                 <th scope="row">{t('institutions.detail.openAlex')}</th>
-                <td className="field-value"><a className="action-link table-link" href={buildIdentifierHref('openalex', openalexId, 'institution') || undefined} target="_blank" rel="noopener noreferrer">{openalexId}</a></td>
+                <td><a className="table-link" href={buildIdentifierHref('openalex', openalexId, 'institution') || undefined} target="_blank" rel="noopener noreferrer">{openalexId}</a></td>
               </tr>
             ) : null}
             {website ? (
               <tr>
                 <th scope="row">{t('institutions.detail.website')}</th>
-                <td className="field-value"><a className="action-link table-link" href={website} target="_blank" rel="noopener noreferrer">{website}</a></td>
+                <td><a className="table-link" href={website} target="_blank" rel="noopener noreferrer">{website}</a></td>
               </tr>
             ) : null}
             {altNames.length > 0 ? (
               <tr>
                 <th scope="row">{t('institutions.detail.alternativeNames')}</th>
-                <td className="field-value">{altNames.join('; ')}</td>
+                <td>{altNames.join('; ')}</td>
               </tr>
             ) : null}
           </tbody>

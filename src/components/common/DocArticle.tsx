@@ -7,10 +7,10 @@ type Props = {
   lang?: string;
 };
 
-const ALIGNMENT_CLASS: Record<TableAlignment, string> = {
-  left: '',
-  center: ' doc-cell-center',
-  right: ' doc-cell-right'
+const ALIGNMENT_CLASS: Record<TableAlignment, string | undefined> = {
+  left: undefined,
+  center: 'doc-cell-center',
+  right: 'doc-cell-right'
 };
 
 const HEADING_CLASS: Record<number, string> = {
@@ -21,7 +21,7 @@ const HEADING_CLASS: Record<number, string> = {
 
 export default function DocArticle({ blocks, lang }: Props) {
   return (
-    <div className="doc-body" lang={lang}>
+    <div lang={lang}>
       {renderBlocks(blocks, 'doc')}
     </div>
   );
@@ -61,7 +61,7 @@ function renderBlock(block: BlockNode, key: string): ReactNode {
           <thead>
             <tr>
               {block.head.map((cell, index) => (
-                <th key={`${key}-h${index}`} scope="col" className={`doc-cell${ALIGNMENT_CLASS[block.alignment[index] ?? 'left']}`}>
+                <th key={`${key}-h${index}`} scope="col" className={ALIGNMENT_CLASS[block.alignment[index] ?? 'left']}>
                   {renderInline(cell, `${key}-h${index}`)}
                 </th>
               ))}
@@ -71,7 +71,7 @@ function renderBlock(block: BlockNode, key: string): ReactNode {
             {block.rows.map((row, rowIndex) => (
               <tr key={`${key}-r${rowIndex}`}>
                 {row.map((cell, index) => (
-                  <td key={`${key}-r${rowIndex}c${index}`} className={`doc-cell${ALIGNMENT_CLASS[block.alignment[index] ?? 'left']}`}>
+                  <td key={`${key}-r${rowIndex}c${index}`} className={ALIGNMENT_CLASS[block.alignment[index] ?? 'left']}>
                     {renderInline(cell, `${key}-r${rowIndex}c${index}`)}
                   </td>
                 ))}

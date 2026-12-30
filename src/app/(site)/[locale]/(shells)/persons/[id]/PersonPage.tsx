@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import LocaleLink from '@/components/common/LocaleLink';
 import SectionTabs, { type SectionTabDescriptor } from '@/components/common/SectionTabs';
 import EntityTools from '@/components/common/EntityTools';
+import Pagination from '@/components/common/Pagination';
 import { exportFilename } from '@/lib/entity-export';
 import SubjectLinks from '@/components/common/SubjectLinks';
 import { WorkResultList } from '@/components/common/WorkResultItem';
@@ -147,35 +148,7 @@ export default async function PersonPage(props: { params: Promise<{ locale: stri
   if (sameAs.length) jsonLd.sameAs = sameAs;
   if (affiliation) jsonLd.affiliation = { '@type': 'Organization', name: affiliation.name };
 
-  const listLabels = {
-    titleUnavailable: t('common.entities.titleUnavailable'),
-    authorUnknown: t('common.entities.authorUnknown'),
-    openAccess: t('common.meta.openAccess'),
-    addToList: t('common.actions.addToList'),
-    inList: t('common.actions.inList'),
-    removeFromList: t('common.actions.removeFromList'),
-    added: t('common.messages.added'),
-    itemRemoved: t('common.messages.itemRemoved'),
-    citedBy: t('common.meta.citedBy'),
-    references: t('common.meta.references'),
-    emptyState: ''
-  };
-
   const pageHref = (target: number) => `/persons/${id}${target > 1 ? `?page=${target}` : ''}`;
-  const paginationNav = (
-    <nav className="pagination-nav" aria-label={t('common.labels.pagination')}>
-      {page > 1 ? (
-        <LocaleLink className="pagination-btn btn-negative" href={pageHref(Math.max(1, page - 1))}>{t('common.actions.previous')}</LocaleLink>
-      ) : (
-        <button type="button" className="pagination-btn btn-negative" disabled>{t('common.actions.previous')}</button>
-      )}
-      {pagination?.hasNext ? (
-        <LocaleLink className="pagination-btn btn-positive" href={pageHref(page + 1)}>{t('common.actions.next')}</LocaleLink>
-      ) : (
-        <button type="button" className="pagination-btn btn-positive" disabled>{t('common.actions.next')}</button>
-      )}
-    </nav>
-  );
 
   const tabs: SectionTabDescriptor[] = [
     {
@@ -183,20 +156,20 @@ export default async function PersonPage(props: { params: Promise<{ locale: stri
       label: t('persons.sections.recent'),
       content: (
         <>
-          <WorkResultList items={recentItems} labels={{ ...listLabels, emptyState: t('persons.empty.recent') }} titleMaxLength={200} />
-          {paginationNav}
+          <WorkResultList items={recentItems} emptyLabel={t('persons.empty.recent')} titleMaxLength={200} />
+          <Pagination previous={page > 1 ? pageHref(page - 1) : undefined} next={pagination?.hasNext ? pageHref(page + 1) : undefined} />
         </>
       )
     },
     {
       key: 'prominent',
       label: t('persons.sections.prominent'),
-      content: <WorkResultList items={prominentItems} labels={{ ...listLabels, emptyState: t('persons.empty.prominent') }} titleMaxLength={200} />
+      content: <WorkResultList items={prominentItems} emptyLabel={t('persons.empty.prominent')} titleMaxLength={200} />
     },
     {
       key: 'first',
       label: t('persons.sections.first'),
-      content: <WorkResultList items={firstItems} labels={{ ...listLabels, emptyState: t('persons.empty.first') }} titleMaxLength={200} />
+      content: <WorkResultList items={firstItems} emptyLabel={t('persons.empty.first')} titleMaxLength={200} />
     },
     expertiseItems.length > 0 ? {
       key: 'expertise',
@@ -221,106 +194,106 @@ export default async function PersonPage(props: { params: Promise<{ locale: stri
 
       <section aria-labelledby="person-info">
         <h2 className="title-section" id="person-info">{t('persons.dataSection')}</h2>
-        <table className="data-table item-detail-table" id="person-details">
+        <table className="data-table item-detail-table">
           <tbody>
             <tr>
               <th scope="row">{t('persons.fields.id')}</th>
-              <td className="field-value">{id}</td>
+              <td>{id}</td>
             </tr>
             {personName ? (
               <tr>
                 <th scope="row">{t('persons.fields.name').toUpperCase()}</th>
-                <td className="field-value">{personName}</td>
+                <td>{personName}</td>
               </tr>
             ) : null}
             {givenNames ? (
               <tr>
                 <th scope="row">{t('persons.fields.given').toUpperCase()}</th>
-                <td className="field-value">{givenNames}</td>
+                <td>{givenNames}</td>
               </tr>
             ) : null}
             {familyName ? (
               <tr>
                 <th scope="row">{t('persons.fields.family').toUpperCase()}</th>
-                <td className="field-value">{familyName}</td>
+                <td>{familyName}</td>
               </tr>
             ) : null}
             {nameSignature ? (
               <tr>
                 <th scope="row">{t('persons.fields.signature').toUpperCase()}</th>
-                <td className="field-value">{nameSignature}</td>
+                <td>{nameSignature}</td>
               </tr>
             ) : null}
             {affiliation ? (
               <tr>
                 <th scope="row">{t('persons.fields.affiliations').toUpperCase()}</th>
-                <td className="field-value">
-                  <LocaleLink prefetch={false} className="action-link table-link" href={`/institutions/${affiliation.id}`}>{affiliation.name}</LocaleLink>
+                <td>
+                  <LocaleLink prefetch={false} className="table-link" href={`/institutions/${affiliation.id}`}>{affiliation.name}</LocaleLink>
                 </td>
               </tr>
             ) : null}
             {orcid ? (
               <tr>
                 <th scope="row">{t('persons.fields.orcid').toUpperCase()}</th>
-                <td className="field-value"><a className="action-link table-link" href={buildIdentifierHref('orcid', orcid, 'person') || undefined} target="_blank" rel="noopener noreferrer">{orcid}</a></td>
+                <td><a className="table-link" href={buildIdentifierHref('orcid', orcid, 'person') || undefined} target="_blank" rel="noopener noreferrer">{orcid}</a></td>
               </tr>
             ) : null}
             {lattesId ? (
               <tr>
                 <th scope="row">{t('persons.fields.lattes').toUpperCase()}</th>
-                <td className="field-value"><a className="action-link table-link" href={buildIdentifierHref('lattes', lattesId, 'person') || undefined} target="_blank" rel="noopener noreferrer">{lattesId}</a></td>
+                <td><a className="table-link" href={buildIdentifierHref('lattes', lattesId, 'person') || undefined} target="_blank" rel="noopener noreferrer">{lattesId}</a></td>
               </tr>
             ) : null}
             {scopusId ? (
               <tr>
                 <th scope="row">{t('persons.fields.scopus').toUpperCase()}</th>
-                <td className="field-value"><a className="action-link table-link" href={buildIdentifierHref('scopus', scopusId, 'person') || undefined} target="_blank" rel="noopener noreferrer">{scopusId}</a></td>
+                <td><a className="table-link" href={buildIdentifierHref('scopus', scopusId, 'person') || undefined} target="_blank" rel="noopener noreferrer">{scopusId}</a></td>
               </tr>
             ) : null}
             <tr>
               <th scope="row">{t('persons.fields.verified').toUpperCase()}</th>
-              <td className="field-value">{isVerified ? t('common.values.yes') : t('common.values.no')}</td>
+              <td>{isVerified ? t('common.values.yes') : t('common.values.no')}</td>
             </tr>
             {typeof metrics?.works_count === 'number' ? (
               <tr>
                 <th scope="row">{t('persons.fields.totalWorks').toUpperCase()}</th>
-                <td className="field-value">{formatNumber(metrics.works_count, locale)}</td>
+                <td>{formatNumber(metrics.works_count, locale)}</td>
               </tr>
             ) : null}
             {typeof profile?.total_citations === 'number' ? (
               <tr>
                 <th scope="row">{t('persons.fields.totalCitations').toUpperCase()}</th>
-                <td className="field-value">{formatNumber(profile.total_citations, locale)}</td>
+                <td>{formatNumber(profile.total_citations, locale)}</td>
               </tr>
             ) : null}
             {typeof profile?.author_count === 'number' ? (
               <tr>
                 <th scope="row">{t('persons.fields.authorCount').toUpperCase()}</th>
-                <td className="field-value">{formatNumber(profile.author_count, locale)}</td>
+                <td>{formatNumber(profile.author_count, locale)}</td>
               </tr>
             ) : null}
             {typeof profile?.editor_count === 'number' ? (
               <tr>
                 <th scope="row">{t('persons.fields.editorCount').toUpperCase()}</th>
-                <td className="field-value">{formatNumber(profile.editor_count, locale)}</td>
+                <td>{formatNumber(profile.editor_count, locale)}</td>
               </tr>
             ) : null}
             {typeof profile?.first_publication_year === 'number' ? (
               <tr>
                 <th scope="row">{t('persons.fields.firstYear').toUpperCase()}</th>
-                <td className="field-value">{profile.first_publication_year}</td>
+                <td>{profile.first_publication_year}</td>
               </tr>
             ) : null}
             {typeof profile?.latest_publication_year === 'number' ? (
               <tr>
                 <th scope="row">{t('persons.fields.latestYear').toUpperCase()}</th>
-                <td className="field-value">{profile.latest_publication_year}</td>
+                <td>{profile.latest_publication_year}</td>
               </tr>
             ) : null}
             {typeof profile?.h_index === 'number' ? (
               <tr>
                 <th scope="row">{t('persons.fields.hIndex').toUpperCase()}</th>
-                <td className="field-value">{formatNumber(profile.h_index, locale)}</td>
+                <td>{formatNumber(profile.h_index, locale)}</td>
               </tr>
             ) : null}
           </tbody>

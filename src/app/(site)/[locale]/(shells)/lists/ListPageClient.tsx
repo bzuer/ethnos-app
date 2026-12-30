@@ -82,7 +82,6 @@ export default function ListPageClient() {
   };
 
   const onClear = () => {
-    if (!hasItems) return;
     if (confirm(t('common.messages.confirmClear'))) {
       writeList([]);
       setItems([]);
@@ -121,49 +120,42 @@ export default function ListPageClient() {
       <h1 className="page-title" id="page-title">{t('lists.title')}</h1>
       <section aria-labelledby="saved-items-title">
         <h2 className="title-section" id="saved-items-title">{t('lists.savedItems')}</h2>
-        <div id="personal-list-container" aria-live="polite">
+        <div aria-live="polite">
           {mounted && hasItems ? (
-            <>
-              <div className="list-header">
-              </div>
-              <table className="data-table personal-list-table" aria-label={t('common.meta.ariaPersonalList')}>
-                <thead>
-                  <tr>
-                    <th scope="col">{t('common.table.title')}</th>
-                    <th scope="col">{t('common.table.authors')}</th>
-                    <th scope="col">{t('common.table.actions')}</th>
+            <table className="data-table personal-list-table" aria-label={t('common.meta.ariaPersonalList')}>
+              <thead>
+                <tr>
+                  <th scope="col">{t('common.table.title')}</th>
+                  <th scope="col">{t('common.table.authors')}</th>
+                  <th scope="col">{t('common.table.actions')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...items].reverse().map((item) => (
+                  <tr key={String(item.id)}>
+                    <td>
+                      <LocaleLink
+                        href={`/works/${item.id}`}
+                        className="table-link"
+                        aria-label={t('common.meta.openWork', { title: item.title || t('common.entities.work') })}
+                      >
+                        {item.title || t('common.entities.titleUnavailable')}
+                      </LocaleLink>
+                    </td>
+                    <td>{formatAuthorsForDisplay(item.authors, t('common.entities.authorUnknown'))}</td>
+                    <td>
+                      <button type="button" className="list-remove-btn" onClick={() => onRemove(item.id)}>
+                        {t('common.actions.removeItem')}
+                      </button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {[...items].reverse().map((item) => {
-                    const authors = formatAuthorsForDisplay(item.authors, t('common.entities.authorUnknown'));
-                    return (
-                      <tr key={String(item.id)} data-item-id={String(item.id)}>
-                        <td className="field-value">
-                          <LocaleLink
-                            href={`/works/${item.id}`}
-                            className="action-link table-link"
-                            aria-label={t('common.meta.openWork', { title: item.title || t('common.entities.work') })}
-                          >
-                            {item.title || t('common.entities.titleUnavailable')}
-                          </LocaleLink>
-                        </td>
-                        <td className="field-value">{authors}</td>
-                        <td className="field-value">
-                          <button type="button" className="list-remove-btn" onClick={() => onRemove(item.id)}>
-                            {t('common.actions.removeItem')}
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </>
+                ))}
+              </tbody>
+            </table>
           ) : (
             <div className="empty-state">
-              <p className="description">{t('lists.emptyStateTitle')}</p>
-              <p className="description">{t('lists.emptyStateDescription')}</p>
+              <p>{t('lists.emptyStateTitle')}</p>
+              <p>{t('lists.emptyStateDescription')}</p>
             </div>
           )}
         </div>
@@ -171,16 +163,17 @@ export default function ListPageClient() {
 
       <section aria-labelledby="export-title">
         <h2 className="title-section" id="export-title">{t('lists.export')}</h2>
-        <div className={`tools-actions${hasItems ? '' : ' hidden'}`} id="export-section">
-          <button type="button" className="action-btn btn-negative clear-all-btn" id="clear-all-btn" onClick={onClear}>{t('common.actions.clearList')}</button>
-          <button type="button" className="action-btn btn-positive" id="export-json-btn" onClick={exportJson}>{t('common.actions.exportJson')}</button>
-          <button type="button" className="action-btn btn-positive" id="export-ris-btn" onClick={exportRIS}>{t('common.actions.exportRis')}</button>
-          <button type="button" className="action-btn btn-positive" id="export-bib-btn" onClick={exportBib}>{t('common.actions.exportBib')}</button>
-          <button type="button" className="action-btn btn-positive" id="export-apa-btn" onClick={exportApa}>{t('common.actions.exportApa')}</button>
-        </div>
-        <div id="export-empty-message" className={`description${hasItems ? ' hidden' : ''}`}>
-          {t('lists.exportUnavailable')}
-        </div>
+        {hasItems ? (
+          <div className="tools-actions">
+            <button type="button" className="action-btn btn-negative" onClick={onClear}>{t('common.actions.clearList')}</button>
+            <button type="button" className="action-btn btn-positive" onClick={exportJson}>{t('common.actions.exportJson')}</button>
+            <button type="button" className="action-btn btn-positive" onClick={exportRIS}>{t('common.actions.exportRis')}</button>
+            <button type="button" className="action-btn btn-positive" onClick={exportBib}>{t('common.actions.exportBib')}</button>
+            <button type="button" className="action-btn btn-positive" onClick={exportApa}>{t('common.actions.exportApa')}</button>
+          </div>
+        ) : (
+          <p className="description">{t('lists.exportUnavailable')}</p>
+        )}
       </section>
     </div>
   );

@@ -17,7 +17,6 @@ type Props = {
   inputId: string;
   inputName: string;
   placeholder: string;
-  inputClassName?: string;
   defaultValue?: string;
   ariaLabel?: string;
 };
@@ -30,7 +29,6 @@ export default function SearchAutocomplete({
   inputId,
   inputName,
   placeholder,
-  inputClassName = 'form-input',
   defaultValue = '',
   ariaLabel,
 }: Props) {
@@ -132,13 +130,6 @@ export default function SearchAutocomplete({
     setQuery(defaultValue);
   }, [defaultValue]);
 
-  const typeClassName = (type: string) => {
-    if (type === 'title') return 'suggestion-type suggestion-type-title';
-    if (type === 'venue') return 'suggestion-type suggestion-type-venue';
-    if (type === 'author') return 'suggestion-type suggestion-type-author';
-    return 'suggestion-type';
-  };
-
   const typeLabel = (type: Suggestion['type']) => {
     if (type === 'venue') return t('common.labels.venue');
     if (type === 'author') return t('common.labels.author');
@@ -148,7 +139,7 @@ export default function SearchAutocomplete({
   return (
     <div className="search-input-wrapper" ref={wrapperRef}>
       <input
-        className={inputClassName}
+        className="form-input"
         type="text"
         id={inputId}
         name={inputName}
@@ -182,7 +173,7 @@ export default function SearchAutocomplete({
             onMouseEnter={() => setHighlighted(idx)}
             onMouseDown={e => { e.preventDefault(); selectItem(item); }}
           >
-            <span className={typeClassName(item.type)}>{typeLabel(item.type)}</span>
+            <span className={`suggestion-type suggestion-type-${item.type}`}>{typeLabel(item.type)}</span>
             <span className="suggestion-text">{item.text}</span>
           </div>
         ))}

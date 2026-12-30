@@ -32,34 +32,32 @@ export default async function DocsIndexPage(props: { params: Promise<{ locale: s
       <h1 className="page-title" id="page-title">{t('title')}</h1>
       <p className="doc-lead">{t('lead')}</p>
       {collections.map((collection) => (
-        <section key={collection.id} className="doc-collection" aria-labelledby={`${collection.id}-heading`}>
+        <section key={collection.id} aria-labelledby={`${collection.id}-heading`}>
           <h2 className="title-section" id={`${collection.id}-heading`}>{t(`collections.${collection.id}.title`)}</h2>
           <p className="doc-collection-summary">{t(`collections.${collection.id}.summary`)}</p>
-          <div className="doc-collection-container">
-            <div className="doc-table-scroll">
-              <table className="data-table doc-chapters-table">
-                <thead>
-                  <tr>
-                    <th scope="col">{t('table.number')}</th>
-                    <th scope="col">{t('table.title')}</th>
-                    <th scope="col">{t('table.summary')}</th>
+          <div className="table-block">
+            <table className="data-table doc-chapters-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t('table.number')}</th>
+                  <th scope="col">{t('table.title')}</th>
+                  <th scope="col">{t('table.summary')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {listPublishedChapters(collection).map((chapter) => (
+                  <tr key={chapter.slug}>
+                    <td>{chapter.number}</td>
+                    <td>
+                      <LocaleLink className="table-link" href={docChapterPath(collection.id, chapter.slug)}>
+                        {t(`chapters.${collection.id}.${chapter.slug}.title`)}
+                      </LocaleLink>
+                    </td>
+                    <td>{t(`chapters.${collection.id}.${chapter.slug}.summary`)}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {listPublishedChapters(collection).map((chapter) => (
-                    <tr key={chapter.slug}>
-                      <td>{chapter.number}</td>
-                      <td>
-                        <LocaleLink className="table-link" href={docChapterPath(collection.id, chapter.slug)}>
-                          {t(`chapters.${collection.id}.${chapter.slug}.title`)}
-                        </LocaleLink>
-                      </td>
-                      <td>{t(`chapters.${collection.id}.${chapter.slug}.summary`)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
             <div className="action-links">
               <LocaleLink className="action-btn btn-positive" href={docCollectionPath(collection.id)}>
                 {t(`collections.${collection.id}.cta`)}

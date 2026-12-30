@@ -6,7 +6,7 @@ export function renderGroupedIdentifiers(entries: IdentifierEntry[], keyPrefix: 
       {kv.label}: {kv.values.map((entry, idx: number) => (
         <span key={`${keyPrefix}-${kv.label}-${entry.text}-${idx}`}>
           {entry.href ? (
-            <a className="action-link table-link" href={entry.href} target="_blank" rel="noopener noreferrer">{entry.text}</a>
+            <a className="table-link" href={entry.href} target="_blank" rel="noopener noreferrer">{entry.text}</a>
           ) : (
             <span>{entry.text}</span>
           )}

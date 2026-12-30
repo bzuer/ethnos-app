@@ -17,12 +17,10 @@ export default async function MaintenancePage(props: { params: Promise<{ locale:
       <h1 className="page-title" id="page-title">{t('heading')}</h1>
       <section aria-labelledby="maintenance-info">
         <h2 className="title-section" id="maintenance-info">{t('info')}</h2>
-        <div className="info-box">
-          <p className="description">{t('description')}</p>
-          <p className="description">{t('tryAgain')}</p>
-          <p className="description">
-            {t('contact')} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          </p>
+        <div className="empty-state">
+          <p>{t('description')}</p>
+          <p>{t('tryAgain')}</p>
+          <p>{t('contact')} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
         </div>
       </section>
     </div>

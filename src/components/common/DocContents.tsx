@@ -16,7 +16,7 @@ export default function DocContents({ outline, label }: Props) {
           <li key={entry.id} className={`doc-contents-item doc-contents-level-${entry.level}`}>
             <a className="doc-contents-link" href={`#${entry.id}`}>
               {entry.ordinal ? <span className="doc-contents-number">{entry.ordinal}</span> : null}
-              <span className="doc-contents-text">{entry.text}</span>
+              <span>{entry.text}</span>
             </a>
           </li>
         ))}

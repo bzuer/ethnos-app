@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import LocaleLink from '@/components/common/LocaleLink';
+import Pagination from '@/components/common/Pagination';
 import SearchForm from '@/components/common/SearchForm';
-import { WorkResultItem, type WorkResultLabels } from '@/components/common/WorkResultItem';
+import { WorkResultItem } from '@/components/common/WorkResultItem';
 import { usePathname } from '@/i18n/routing';
 import { actSearchWorks, type WorksSearchPage } from '@/lib/actions';
 
@@ -106,19 +107,6 @@ export default function SearchResultsClient({ formAction }: Props) {
   const showNoResults = !loading && !loadError && state.items.length === 0 && hasUserInput;
   const showStartPrompt = !loading && !loadError && noParams && state.items.length === 0;
 
-  const resultLabels: WorkResultLabels = {
-    titleUnavailable: t('common.entities.titleUnavailable'),
-    authorUnknown: t('common.entities.authorUnknown'),
-    openAccess: t('common.meta.openAccess'),
-    addToList: t('common.actions.addToList'),
-    inList: t('common.actions.inList'),
-    removeFromList: t('common.actions.removeFromList'),
-    added: t('common.messages.added'),
-    itemRemoved: t('common.messages.itemRemoved'),
-    citedBy: t('common.meta.citedBy'),
-    references: t('common.meta.references')
-  };
-
   return (
     <div className="page-header" aria-labelledby="page-title">
       <h1 className="page-title" id="page-title">{t('results.title')}</h1>
@@ -137,7 +125,7 @@ export default function SearchResultsClient({ formAction }: Props) {
               {pagePositionLabel ? (
                 <>
                   <span className="meta-separator" aria-hidden="true">•</span>
-                  <span className="results-summary-page">{pagePositionLabel}</span>
+                  <span>{pagePositionLabel}</span>
                 </>
               ) : null}
             </p>
@@ -174,7 +162,7 @@ export default function SearchResultsClient({ formAction }: Props) {
       </section>
 
       <section aria-labelledby="refine-heading">
-        <h2 className="title-section title-section-toggle" id="refine-heading">
+        <h2 className="title-section" id="refine-heading">
           <button
             type="button"
             className="section-toggle"
@@ -185,54 +173,37 @@ export default function SearchResultsClient({ formAction }: Props) {
             <span aria-hidden="true">{refineOpen ? '▾' : '▸'}</span> {t('results.refineHeading')}
           </button>
         </h2>
-        <div id="refine-panel" className="refine-panel" hidden={!refineOpen}>
+        <div id="refine-panel" hidden={!refineOpen}>
           <SearchForm key={mounted && searchParams ? searchParams.toString() : ''} action={formAction} autocompleteId="refine-q" embedded />
         </div>
       </section>
 
-      <section aria-labelledby="results-list-heading">
+      <section aria-labelledby="results-list-heading" aria-busy={loading}>
         <h2 className="sr-only" id="results-list-heading">{t('results.itemsHeading')}</h2>
         {loadError ? (
-          <p className="temporary-message temporary-message-error" role="status">{t('common.states.unableToLoadWorks')}</p>
+          <div className="empty-state" role="status"><p>{t('common.states.unableToLoadWorks')}</p></div>
         ) : null}
-        {loading ? (
-          <p className="temporary-message temporary-message-info" role="status" aria-live="polite">
-            <span className="sr-only">{t('common.states.loadingWorks')}</span>
-            <span aria-hidden="true">{t('common.states.loadingWorks')}</span>
-          </p>
+        {loading && state.items.length === 0 ? (
+          <div className="empty-state" role="status"><p>{t('common.states.loadingWorks')}</p></div>
         ) : null}
         {showStartPrompt ? (
-          <div className="temporary-message temporary-message-info">
+          <div className="empty-state">
             <p>{t('results.startPrompt')}</p>
             <p>{t('results.startPromptTip')}</p>
           </div>
         ) : null}
         {showNoResults ? (
-          <div className="temporary-message temporary-message-info">
+          <div className="empty-state">
             <p>{t('results.noResults')}</p>
             <p>{t('results.noResultsTip')}</p>
           </div>
         ) : null}
         <ul className="results-list">
           {state.items.map((it: any) => (
-            <WorkResultItem key={it.id} item={it} labels={resultLabels} />
+            <WorkResultItem key={it.id} item={it} />
           ))}
         </ul>
-        <nav className="pagination-nav" aria-label={t('common.labels.pagination')}>
-          {prevHref ? (
-            <LocaleLink className="pagination-btn btn-negative" href={prevHref} rel="prev">{t('common.actions.previous')}</LocaleLink>
-          ) : (
-            <button type="button" className="pagination-btn btn-negative" disabled>{t('common.actions.previous')}</button>
-          )}
-          <span className="pagination-info" aria-live="polite">
-            {pagePositionLabel}
-          </span>
-          {nextHref ? (
-            <LocaleLink className="pagination-btn btn-positive" href={nextHref} rel="next">{t('common.actions.next')}</LocaleLink>
-          ) : (
-            <button type="button" className="pagination-btn btn-positive" disabled>{t('common.actions.next')}</button>
-          )}
-        </nav>
+        <Pagination previous={prevHref} next={nextHref} info={pagePositionLabel} />
       </section>
     </div>
   );

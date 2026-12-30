@@ -6,7 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import JsonLd from '@/components/common/JsonLd';
 import LocaleLink from '@/components/common/LocaleLink';
 import LocaleSwitcher from '@/components/common/LocaleSwitcher';
-import ReadingListCounter from '@/components/common/ReadingListCounter';
+import MainNavigation from '@/components/common/MainNavigation';
 import ScrollTools from '@/components/common/ScrollTools';
 import { locales, type Locale } from '@/i18n/config';
 import {
@@ -197,19 +197,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
 
 function Header({ navLabel, navLinks, listCounterLabel }: { navLabel: string; navLinks: NavLinks; listCounterLabel: string }) {
   return (
-    <header className="global-header" role="banner">
+    <header className="global-header">
       <p className="title-primary">{SITE_WORDMARK}</p>
-      <nav className="main-navigation" role="navigation" aria-label={navLabel}>
-        <LocaleLink warm className="nav-breadcrumb" href="/">{navLinks.home}</LocaleLink>
-        <span className="breadcrumb-separator" aria-hidden="true"> • </span>
-        <LocaleLink warm className="nav-breadcrumb" href="/search">{navLinks.search}</LocaleLink>
-        <span className="breadcrumb-separator" aria-hidden="true"> • </span>
-        <LocaleLink warm className="nav-breadcrumb" href="/venues">{navLinks.journals}</LocaleLink>
-        <span className="breadcrumb-separator" aria-hidden="true"> • </span>
-        <LocaleLink warm className="nav-breadcrumb" href="/lists" aria-describedby="reading-list-counter">
-          {navLinks.lists} <ReadingListCounter label={listCounterLabel} />
-        </LocaleLink>
-      </nav>
+      <MainNavigation label={navLabel} links={navLinks} listCounterLabel={listCounterLabel} />
     </header>
   );
 }

@@ -26,19 +26,6 @@ export default function WorkCitationList({ workId, kind, initialItems, total }: 
   const [exhausted, setExhausted] = useState(initialItems.length < EMBEDDED_LIMIT);
   const seenRef = useRef<Set<string>>(new Set(initialItems.map(idOf).filter(Boolean)));
 
-  const labels = {
-    titleUnavailable: t('common.entities.titleUnavailable'),
-    authorUnknown: t('common.entities.authorUnknown'),
-    openAccess: t('common.meta.openAccess'),
-    addToList: t('common.actions.addToList'),
-    inList: t('common.actions.inList'),
-    removeFromList: t('common.actions.removeFromList'),
-    added: t('common.messages.added'),
-    itemRemoved: t('common.messages.itemRemoved'),
-    citedBy: t('common.meta.citedBy'),
-    references: t('common.meta.references')
-  };
-
   const pickAuthors = (item: any) => {
     const names = formatMetadataAuthors(item);
     if (names) return names;
@@ -79,10 +66,8 @@ export default function WorkCitationList({ workId, kind, initialItems, total }: 
 
   return (
     <>
-      <WorkResultList items={items} labels={labels} pickAuthors={pickAuthors} />
-      {error ? (
-        <p className="temporary-message temporary-message-error" role="status" aria-live="polite">{t('common.states.unableToLoadWorks')}</p>
-      ) : null}
+      <WorkResultList items={items} pickAuthors={pickAuthors} />
+      {error ? <div className="empty-state" role="status"><p>{t('common.states.unableToLoadWorks')}</p></div> : null}
       {hasMore ? (
         <nav className="pagination-nav" aria-label={t('common.labels.pagination')}>
           <button type="button" className="pagination-btn btn-positive" onClick={loadMore} disabled={loading}>

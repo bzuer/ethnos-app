@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import LocaleLink from '@/components/common/LocaleLink';
 import SectionTabs, { type SectionTabDescriptor } from '@/components/common/SectionTabs';
 import EntityTools from '@/components/common/EntityTools';
+import Pagination from '@/components/common/Pagination';
 import { exportFilename } from '@/lib/entity-export';
 import SubjectLinks from '@/components/common/SubjectLinks';
 import { WorkResultList } from '@/components/common/WorkResultItem';
@@ -161,36 +162,8 @@ export default async function VenueDetailPage(props: { params: Promise<{ locale:
   ].filter(Boolean);
   const citedByCount = Number(venue.cited_by_count);
   const publisherId = venue.publisher?.id;
-  const issnText = issnValues.join(' / ');
-
-  const listLabels = {
-    titleUnavailable: t('common.entities.titleUnavailable'),
-    authorUnknown: t('common.entities.authorUnknown'),
-    openAccess: t('common.meta.openAccess'),
-    addToList: t('common.actions.addToList'),
-    inList: t('common.actions.inList'),
-    removeFromList: t('common.actions.removeFromList'),
-    added: t('common.messages.added'),
-    itemRemoved: t('common.messages.itemRemoved'),
-    citedBy: t('common.meta.citedBy'),
-    references: t('common.meta.references'),
-    emptyState: ''
-  };
+  const issnText = issnValues.join(' • ');
   const pageHref = (target: number) => `/venues/${id}${target > 1 ? `?page=${target}` : ''}`;
-  const paginationNav = (
-    <nav className="pagination-nav" aria-label={t('common.labels.pagination')}>
-      {page > 1 ? (
-        <LocaleLink className="pagination-btn btn-negative" href={pageHref(page - 1)}>{t('common.actions.previous')}</LocaleLink>
-      ) : (
-        <button type="button" className="pagination-btn btn-negative" disabled>{t('common.actions.previous')}</button>
-      )}
-      {hasNext ? (
-        <LocaleLink className="pagination-btn btn-positive" href={pageHref(page + 1)}>{t('common.actions.next')}</LocaleLink>
-      ) : (
-        <button type="button" className="pagination-btn btn-positive" disabled>{t('common.actions.next')}</button>
-      )}
-    </nav>
-  );
 
   const tabs: SectionTabDescriptor[] = [
     descriptionText || subjectItems.length > 0 ? {
@@ -208,20 +181,20 @@ export default async function VenueDetailPage(props: { params: Promise<{ locale:
       label: t('venues.sections.recent'),
       content: (
         <>
-          <WorkResultList items={recentItems} labels={{ ...listLabels, emptyState: t('venues.empty.recent') }} showVenue={false} titleMaxLength={200} />
-          {paginationNav}
+          <WorkResultList items={recentItems} emptyLabel={t('venues.empty.recent')} showVenue={false} titleMaxLength={200} />
+          <Pagination previous={page > 1 ? pageHref(page - 1) : undefined} next={hasNext ? pageHref(page + 1) : undefined} />
         </>
       )
     },
     {
       key: 'prominent',
       label: t('venues.sections.prominent'),
-      content: <WorkResultList items={prominentItems} labels={{ ...listLabels, emptyState: t('venues.empty.prominent') }} showVenue={false} titleMaxLength={200} />
+      content: <WorkResultList items={prominentItems} emptyLabel={t('venues.empty.prominent')} showVenue={false} titleMaxLength={200} />
     },
     {
       key: 'first',
       label: t('venues.sections.first'),
-      content: <WorkResultList items={firstItems} labels={{ ...listLabels, emptyState: t('venues.empty.first') }} showVenue={false} titleMaxLength={200} />
+      content: <WorkResultList items={firstItems} emptyLabel={t('venues.empty.first')} showVenue={false} titleMaxLength={200} />
     },
     {
       key: 'files',
@@ -256,20 +229,20 @@ export default async function VenueDetailPage(props: { params: Promise<{ locale:
 
       <section aria-labelledby="venue-info">
         <h2 className="title-section" id="venue-info">{t('venues.detail.data')}</h2>
-        <table className="data-table item-detail-table" id="venue-details">
+        <table className="data-table item-detail-table">
           <tbody>
             {venue.type ? (
               <tr>
                 <th scope="row">{t('venues.detail.type')}</th>
-                <td className="field-value">{venue.type}</td>
+                <td>{venue.type}</td>
               </tr>
             ) : null}
             {venue.publisher?.name ? (
               <tr>
                 <th scope="row">{t('venues.detail.publisher')}</th>
-                <td className="field-value">
+                <td>
                   {publisherId ? (
-                    <LocaleLink className="action-link table-link" href={`/institutions/${publisherId}`}>{venue.publisher.name}</LocaleLink>
+                    <LocaleLink className="table-link" href={`/institutions/${publisherId}`}>{venue.publisher.name}</LocaleLink>
                   ) : (
                     venue.publisher.name
                   )}
@@ -280,15 +253,15 @@ export default async function VenueDetailPage(props: { params: Promise<{ locale:
             {issnText ? (
               <tr>
                 <th scope="row">{t('venues.detail.issn')}</th>
-                <td className="field-value">{issnText}</td>
+                <td>{issnText}</td>
               </tr>
             ) : null}
             {identifierRows.map((row) => (
               <tr key={`venue-identifier-${row.key}`}>
                 <th scope="row">{row.label}</th>
-                <td className="field-value">
+                <td>
                   {row.href ? (
-                    <a className="action-link table-link" href={row.href} target="_blank" rel="noopener noreferrer">{row.text}</a>
+                    <a className="table-link" href={row.href} target="_blank" rel="noopener noreferrer">{row.text}</a>
                   ) : (
                     <span>{row.text}</span>
                   )}
@@ -298,55 +271,55 @@ export default async function VenueDetailPage(props: { params: Promise<{ locale:
             {venue.homepage_url ? (
               <tr>
                 <th scope="row">{t('venues.detail.website')}</th>
-                <td className="field-value">
-                  <a className="action-link table-link" href={venue.homepage_url} target="_blank" rel="noopener noreferrer">{venue.homepage_url}</a>
+                <td>
+                  <a className="table-link" href={venue.homepage_url} target="_blank" rel="noopener noreferrer">{venue.homepage_url}</a>
                 </td>
               </tr>
             ) : null}
             <tr>
               <th scope="row">{t('venues.detail.total')}</th>
-              <td className="field-value">{formatNumber(Number(venue.works_count) || 0, locale)}</td>
+              <td>{formatNumber(Number(venue.works_count) || 0, locale)}</td>
             </tr>
             {venue.coverage_start_year && venue.coverage_end_year ? (
               <tr>
                 <th scope="row">{t('venues.detail.coverage')}</th>
-                <td className="field-value">{venue.coverage_start_year} - {venue.coverage_end_year}</td>
+                <td>{venue.coverage_start_year}-{venue.coverage_end_year}</td>
               </tr>
             ) : null}
             {venue.country_code ? (
               <tr>
                 <th scope="row">{t('venues.detail.country')}</th>
-                <td className="field-value">{venue.country_code}</td>
+                <td>{venue.country_code}</td>
               </tr>
             ) : null}
             {venue.language ? (
               <tr>
                 <th scope="row">{t('venues.detail.language')}</th>
-                <td className="field-value">{String(venue.language).toUpperCase()}</td>
+                <td>{String(venue.language).toUpperCase()}</td>
               </tr>
             ) : null}
             {accessLabels.length ? (
               <tr>
                 <th scope="row">{t('venues.detail.access')}</th>
-                <td className="field-value">{accessLabels.join(' • ')}</td>
+                <td>{accessLabels.join(' • ')}</td>
               </tr>
             ) : null}
             {indexingLabels.length ? (
               <tr>
                 <th scope="row">{t('venues.detail.indexing')}</th>
-                <td className="field-value">{indexingLabels.join(' • ')}</td>
+                <td>{indexingLabels.join(' • ')}</td>
               </tr>
             ) : null}
             {Number.isFinite(citedByCount) && citedByCount > 0 ? (
               <tr>
                 <th scope="row">{t('common.meta.citedBy')}</th>
-                <td className="field-value">{formatNumber(citedByCount, locale)}</td>
+                <td>{formatNumber(citedByCount, locale)}</td>
               </tr>
             ) : null}
             {metricRows.map((row) => (
               <tr key={row.key}>
                 <th scope="row">{row.label}</th>
-                <td className="field-value">{row.value}</td>
+                <td>{row.value}</td>
               </tr>
             ))}
           </tbody>

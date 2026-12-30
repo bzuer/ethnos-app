@@ -14,7 +14,7 @@ export const SITE_OG_IMAGE_PATH = '/og-default.png';
 export const SITE_OG_IMAGE_WIDTH = 1200;
 export const SITE_OG_IMAGE_HEIGHT = 630;
 export const SITE_LOGO_PATH = '/android-chrome-512x512.png';
-export const SITE_THEME_COLOR = '#f5f5f4';
+export const SITE_THEME_COLOR = '#fbfbfb';
 export const SITE_THEME_COLOR_DARK = '#121212';
 
 export function absoluteUrl(path: string) {

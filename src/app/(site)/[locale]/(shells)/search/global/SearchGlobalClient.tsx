@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import LocaleLink from '@/components/common/LocaleLink';
-import { WorkResultItem, type WorkResultLabels } from '@/components/common/WorkResultItem';
+import { WorkResultItem } from '@/components/common/WorkResultItem';
 import { actSearchGlobal, type GlobalSearchResult } from '@/lib/actions';
 
 type Props = {
@@ -39,19 +39,6 @@ export default function SearchGlobalClient({ formAction }: Props) {
   const failed = hasQuery && result?.query === query && result.data === null;
   const data = (hasQuery && result?.query === query ? result.data : null) || EMPTY;
 
-  const resultLabels: WorkResultLabels = useMemo(() => ({
-    titleUnavailable: t('common.entities.titleUnavailable'),
-    authorUnknown: t('common.entities.authorUnknown'),
-    openAccess: t('common.meta.openAccess'),
-    addToList: t('common.actions.addToList'),
-    inList: t('common.actions.inList'),
-    removeFromList: t('common.actions.removeFromList'),
-    added: t('common.messages.added'),
-    itemRemoved: t('common.messages.itemRemoved'),
-    citedBy: t('common.meta.citedBy'),
-    references: t('common.meta.references')
-  }), [t]);
-
   const works = data.works.results;
   const persons = data.persons.results;
   const showNoResults = mounted && hasQuery && !loading && !failed && works.length === 0;
@@ -63,38 +50,34 @@ export default function SearchGlobalClient({ formAction }: Props) {
       <p className="description">{t('searchGlobal.intro')}</p>
 
       <form action={formAction} method="get" role="search" aria-label={t('searchGlobal.title')} className="search-form">
-        <div className="search-input-container">
-          <label className="sr-only" htmlFor="global-q">{t('common.labels.term')}</label>
-          <input
-            key={query || 'q-empty'}
-            className="form-input"
-            type="text"
-            id="global-q"
-            name="q"
-            defaultValue={query}
-            minLength={2}
-            maxLength={200}
-            placeholder={t('common.placeholders.quickTerm')}
-            aria-label={t('common.aria.searchInput')}
-          />
-        </div>
-        <button className="search-btn btn-positive" type="submit">{t('searchGlobal.submit')}</button>
+        <input
+          key={query || 'q-empty'}
+          className="form-input"
+          type="text"
+          name="q"
+          defaultValue={query}
+          minLength={2}
+          maxLength={200}
+          placeholder={t('common.placeholders.quickTerm')}
+          aria-label={t('common.aria.searchInput')}
+        />
+        <button className="search-btn" type="submit">{t('searchGlobal.submit')}</button>
       </form>
 
       {loading ? (
-        <p className="temporary-message temporary-message-info" role="status" aria-live="polite">{t('common.states.loadingWorks')}</p>
+        <div className="empty-state" role="status"><p>{t('common.states.loadingWorks')}</p></div>
       ) : null}
 
       {showStartPrompt ? (
-        <p className="temporary-message temporary-message-info">{t('searchGlobal.startPrompt')}</p>
+        <div className="empty-state"><p>{t('searchGlobal.startPrompt')}</p></div>
       ) : null}
 
       {failed ? (
-        <p className="temporary-message temporary-message-error" role="status">{t('common.states.unableToLoadWorks')}</p>
+        <div className="empty-state" role="status"><p>{t('common.states.unableToLoadWorks')}</p></div>
       ) : null}
 
       {showNoResults ? (
-        <p className="temporary-message temporary-message-info">{t('searchGlobal.noResults')}</p>
+        <div className="empty-state"><p>{t('searchGlobal.noResults')}</p></div>
       ) : null}
 
       {hasQuery && works.length > 0 ? (
@@ -102,7 +85,7 @@ export default function SearchGlobalClient({ formAction }: Props) {
           <h2 className="title-section" id="global-works-heading">{t('searchGlobal.worksHeading')}</h2>
           <ul className="results-list">
             {works.map((it) => (
-              <WorkResultItem key={it.id} item={it} labels={resultLabels} />
+              <WorkResultItem key={it.id} item={it} />
             ))}
           </ul>
           {data.works.total > works.length ? (
@@ -125,7 +108,7 @@ export default function SearchGlobalClient({ formAction }: Props) {
                   <LocaleLink className="result-link" href={`/persons/${p.id}`}>{p.name}</LocaleLink>
                 </h3>
                 {p.worksCount > 0 ? (
-                  <p className="result-meta"><span className="result-total">{t('common.meta.worksCount', { count: p.worksCount })}</span></p>
+                  <p className="result-meta"><span className="result-field">{t('common.meta.worksCount', { count: p.worksCount })}</span></p>
                 ) : null}
               </li>
             ))}

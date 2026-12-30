@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import LocaleLink from '@/components/common/LocaleLink';
 import SectionTabs, { type SectionTabDescriptor } from '@/components/common/SectionTabs';
 import EntityTools from '@/components/common/EntityTools';
+import Pagination from '@/components/common/Pagination';
 import { exportFilename } from '@/lib/entity-export';
-import { WorkResultList, type WorkResultLabels } from '@/components/common/WorkResultItem';
+import { WorkResultList } from '@/components/common/WorkResultItem';
 import { getSubject, getSubjectWorksPage } from '@/lib/endpoints';
 import { subjectTerm } from '@/lib/subjects';
 import { formatNumber } from '@/lib/format';
@@ -74,20 +75,6 @@ export default async function SubjectDetailPage(props: { params: Promise<{ local
   const parentId = subject.parent_id;
   const parentTerm = subject.parent_term || '';
 
-  const listLabels: WorkResultLabels = {
-    titleUnavailable: t('common.entities.titleUnavailable'),
-    authorUnknown: t('common.entities.authorUnknown'),
-    openAccess: t('common.meta.openAccess'),
-    addToList: t('common.actions.addToList'),
-    inList: t('common.actions.inList'),
-    removeFromList: t('common.actions.removeFromList'),
-    added: t('common.messages.added'),
-    itemRemoved: t('common.messages.itemRemoved'),
-    citedBy: t('common.meta.citedBy'),
-    references: t('common.meta.references'),
-    emptyState: ''
-  };
-
   const canonical = localeUrl(locale as Locale, `/subjects/${id}`);
   const jsonLd: Record<string, any> = withSitePublisher({
     '@context': 'https://schema.org',
@@ -100,20 +87,6 @@ export default async function SubjectDetailPage(props: { params: Promise<{ local
   if (vocabulary) jsonLd.inDefinedTermSet = { '@type': 'DefinedTermSet', name: vocabulary };
 
   const pageHref = (target: number) => `/subjects/${id}${target > 1 ? `?page=${target}` : ''}`;
-  const paginationNav = (
-    <nav className="pagination-nav" aria-label={t('common.labels.pagination')}>
-      {page > 1 ? (
-        <LocaleLink className="pagination-btn btn-negative" href={pageHref(Math.max(1, page - 1))}>{t('common.actions.previous')}</LocaleLink>
-      ) : (
-        <button type="button" className="pagination-btn btn-negative" disabled>{t('common.actions.previous')}</button>
-      )}
-      {pagination?.hasNext ? (
-        <LocaleLink className="pagination-btn btn-positive" href={pageHref(page + 1)}>{t('common.actions.next')}</LocaleLink>
-      ) : (
-        <button type="button" className="pagination-btn btn-positive" disabled>{t('common.actions.next')}</button>
-      )}
-    </nav>
-  );
 
   const tabs: SectionTabDescriptor[] = [
     {
@@ -121,8 +94,8 @@ export default async function SubjectDetailPage(props: { params: Promise<{ local
       label: t('subjects.sections.recent'),
       content: (
         <>
-          <WorkResultList items={works} labels={{ ...listLabels, emptyState: t('subjects.empty.recent') }} showAuthors={false} showVenue={false} />
-          {works.length > 0 ? paginationNav : null}
+          <WorkResultList items={works} emptyLabel={t('subjects.empty.recent')} showAuthors={false} showVenue={false} />
+          {works.length > 0 ? <Pagination previous={page > 1 ? pageHref(page - 1) : undefined} next={pagination?.hasNext ? pageHref(page + 1) : undefined} /> : null}
         </>
       )
     },
@@ -144,31 +117,31 @@ export default async function SubjectDetailPage(props: { params: Promise<{ local
 
       <section aria-labelledby="subject-info">
         <h2 className="title-section" id="subject-info">{t('subjects.detail.data')}</h2>
-        <table className="data-table item-detail-table" id="subject-details">
+        <table className="data-table item-detail-table">
           <tbody>
             {vocabulary ? (
               <tr>
                 <th scope="row">{t('subjects.detail.vocabulary')}</th>
-                <td className="field-value">{vocabulary}{subjectType ? ` (${subjectType})` : ''}</td>
+                <td>{vocabulary}{subjectType ? ` (${subjectType})` : ''}</td>
               </tr>
             ) : null}
             {typeof worksCount === 'number' ? (
               <tr>
                 <th scope="row">{t('subjects.detail.works')}</th>
-                <td className="field-value">{formatNumber(worksCount, locale)}</td>
+                <td>{formatNumber(worksCount, locale)}</td>
               </tr>
             ) : null}
             {typeof childrenCount === 'number' && childrenCount > 0 ? (
               <tr>
                 <th scope="row">{t('subjects.detail.children')}</th>
-                <td className="field-value">{formatNumber(childrenCount, locale)}</td>
+                <td>{formatNumber(childrenCount, locale)}</td>
               </tr>
             ) : null}
             {parentId && parentTerm ? (
               <tr>
                 <th scope="row">{t('subjects.detail.parent')}</th>
-                <td className="field-value">
-                  <LocaleLink className="action-link table-link" href={`/subjects/${parentId}`}>{parentTerm}</LocaleLink>
+                <td>
+                  <LocaleLink className="table-link" href={`/subjects/${parentId}`}>{parentTerm}</LocaleLink>
                 </td>
               </tr>
             ) : null}

@@ -1,12 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 import LocaleLink from '@/components/common/LocaleLink';
+import SectionTabs, { type SectionTabDescriptor } from '@/components/common/SectionTabs';
 import { type IdentifierEntry, renderGroupedIdentifiers } from '@/components/common/GroupedIdentifiers';
 import SubjectLinks from '@/components/common/SubjectLinks';
 import { WorkResultList } from '@/components/common/WorkResultItem';
 import ClientActions from './work-actions';
 import WorkCitationList from './WorkCitationList';
 import WorkContributorRows from './WorkContributorRows';
-import WorkSectionTabs from './WorkSectionTabs';
 import JsonLd from '@/components/common/JsonLd';
 import { alternateOpenGraphLocales, buildPageMetadata, fitPageTitle, openGraphLocales, siteOpenGraphImage } from '@/i18n/metadata';
 import { composeDescription } from '@/lib/meta-text';
@@ -136,18 +136,6 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
     unknownName: t('common.entities.authorUnknown'),
     corresponding: t('works.detail.labels.corresponding')
   };
-  const listLabels = {
-    titleUnavailable: t('common.entities.titleUnavailable'),
-    authorUnknown: t('common.entities.authorUnknown'),
-    openAccess: t('common.meta.openAccess'),
-    addToList: t('common.actions.addToList'),
-    inList: t('common.actions.inList'),
-    removeFromList: t('common.actions.removeFromList'),
-    added: t('common.messages.added'),
-    itemRemoved: t('common.messages.itemRemoved'),
-    citedBy: t('common.meta.citedBy'),
-    references: t('common.meta.references')
-  };
   const publication = work?.primary_publication || {};
   const year = work?.publication_year;
   const volume = publication.volume;
@@ -261,13 +249,49 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
     rel?.subtitle ? `${rel.title || ''}: ${rel.subtitle}` : (rel?.title || ''),
     rel?.contributors_preview?.[0]?.name || '',
     rel?.publication_year || ''
-  ].filter(Boolean).join(', ');
+  ].filter(Boolean).join(' • ');
+  const tabs: SectionTabDescriptor[] = [
+    {
+      key: 'abstract',
+      label: t('works.detail.sections.abstract'),
+      content: cleanedAbstract || workSubjects.length > 0 ? (
+        <>
+          {cleanedAbstract ? <p className="description">{cleanedAbstract}</p> : null}
+          <SubjectLinks subjects={workSubjects} />
+        </>
+      ) : null
+    },
+    {
+      key: 'citations',
+      label: t('works.detail.sections.citedBy'),
+      content: citationsTotal > 0 || citedBy.length > 0 ? <WorkCitationList workId={id} kind="citations" initialItems={citedBy} total={citationsTotal} /> : null
+    },
+    {
+      key: 'references',
+      label: t('works.detail.sections.references'),
+      content: referencesTotal > 0 || refs.length > 0 ? <WorkCitationList workId={id} kind="references" initialItems={refs} total={referencesTotal} /> : null
+    },
+    {
+      key: 'related',
+      label: t('works.detail.sections.related'),
+      content: relatedWorks.length > 0 ? <WorkResultList items={relatedWorks} /> : null
+    },
+    {
+      key: 'files',
+      label: t('works.detail.sections.files'),
+      content: (
+        <div className="tools-actions">
+          <ClientActions workId={id} filename={exportFilename('work', work)} links={buildWorkAccessLinks(work)} listItem={toListItem(work)} />
+        </div>
+      )
+    }
+  ];
 
   return (
     <div className="page-header" aria-labelledby="page-title">
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumb} />
-      <span className="Z3988 visually-hidden" title={coins} />
+      <span className="Z3988 sr-only" title={coins} />
       <h1 className="page-title" id="page-title">{workTitle}</h1>
       {work?.subtitle ? (<p className="item-subtitle">{work.subtitle}</p>) : null}
 
@@ -277,79 +301,79 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
           <tbody>
             <tr>
               <th scope="row">{t('works.detail.labels.id')}</th>
-              <td className="field-value">{id}</td>
+              <td>{id}</td>
             </tr>
             {contributorRoleSets.length > 0 ? (
               <WorkContributorRows groups={contributorRoleSets} labels={contributorLabels} />
             ) : (
               <tr>
                 <th scope="row">{t('works.detail.labels.authors')}</th>
-                <td className="field-value">{t('common.entities.authorUnknown')}</td>
+                <td>{t('common.entities.authorUnknown')}</td>
               </tr>
             )}
             {year ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.year')}</th>
-                <td className="field-value">{year}</td>
+                <td>{year}</td>
               </tr>
             ) : null}
             {volume ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.volume')}</th>
-                <td className="field-value">{volume}</td>
+                <td>{volume}</td>
               </tr>
             ) : null}
             {issue ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.issue')}</th>
-                <td className="field-value">{issue}</td>
+                <td>{issue}</td>
               </tr>
             ) : null}
             {pages ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.pages')}</th>
-                <td className="field-value">{pages}</td>
+                <td>{pages}</td>
               </tr>
             ) : null}
             {publicationDate ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.publicationDate')}</th>
-                <td className="field-value">{String(publicationDate).slice(0, 10)}</td>
+                <td>{String(publicationDate).slice(0, 10)}</td>
               </tr>
             ) : null}
             {openAccess === null ? null : (
               <tr>
                 <th scope="row">{t('works.detail.labels.openAccess')}</th>
-                <td className="field-value">{openAccess ? t('common.values.yes') : t('common.values.no')}</td>
+                <td>{openAccess ? t('common.values.yes') : t('common.values.no')}</td>
               </tr>
             )}
             {workType ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.type')}</th>
-                <td className="field-value">{workType}</td>
+                <td>{workType}</td>
               </tr>
             ) : null}
             {reviewsOf.map((rel: any) => (
               <tr key={`review-of-${rel.work_id}`}>
                 <th scope="row">{t('works.detail.labels.reviewOf')}</th>
-                <td className="field-value">
-                  <LocaleLink className="action-link table-link" href={`/works/${rel.work_id}`}>{describeRelation(rel)}</LocaleLink>
+                <td>
+                  <LocaleLink className="table-link" href={`/works/${rel.work_id}`}>{describeRelation(rel)}</LocaleLink>
                 </td>
               </tr>
             ))}
             {reviewedBy.map((rel: any) => (
               <tr key={`reviewed-by-${rel.publication_id}`}>
                 <th scope="row">{t('works.detail.labels.reviewedBy')}</th>
-                <td className="field-value">
-                  <LocaleLink className="action-link table-link" href={`/works/${rel.work_id}`}>{describeRelation(rel)}</LocaleLink>
+                <td>
+                  <LocaleLink className="table-link" href={`/works/${rel.work_id}`}>{describeRelation(rel)}</LocaleLink>
                 </td>
               </tr>
             ))}
             {venue.name ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.venue')}</th>
-                <td className="field-value">
-                  <LocaleLink className="action-link table-link" href={`/venues/${venue.id}`}>{venue.name}</LocaleLink>
+                <td>
+                  <LocaleLink className="table-link" href={`/venues/${venue.id}`}>{venue.name}</LocaleLink>
                   {venue.type ? ` (${venue.type})` : ''}
                 </td>
               </tr>
@@ -357,7 +381,7 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
             {venueIds.length > 0 ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.venueIds')}</th>
-                <td className="field-value">
+                <td>
                   {renderGroupedIdentifiers(venueIds, 'venue-ids')}
                 </td>
               </tr>
@@ -365,7 +389,7 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
             {publisher.name ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.publisher')}</th>
-                <td className="field-value">
+                <td>
                   {publisher.name}
                   {publisher.type || publisher.country ? ` (${[publisher.type, publisher.country].filter(Boolean).join(' • ')})` : ''}
                 </td>
@@ -374,11 +398,11 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
             {ids.map((kv) => (
               <tr key={kv.label}>
                 <th scope="row">{kv.label}</th>
-                <td className="field-value">
+                <td>
                   {kv.values.map((entry, idx: number) => (
                     <span key={`${kv.label}-${entry.text}-${idx}`}>
                       {entry.href ? (
-                        <a className="action-link table-link" href={entry.href} target="_blank" rel="noopener noreferrer">{entry.text}</a>
+                        <a className="table-link" href={entry.href} target="_blank" rel="noopener noreferrer">{entry.text}</a>
                       ) : (
                         <span>{entry.text}</span>
                       )}
@@ -391,16 +415,16 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
             {language ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.language')}</th>
-                <td className="field-value">{String(language).toUpperCase()}</td>
+                <td>{String(language).toUpperCase()}</td>
               </tr>
             ) : null}
             {funders.length > 0 ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.funding')}</th>
-                <td className="field-value">
+                <td>
                   {funders.map(([funderId, funderName], idx) => (
                     <span key={funderId}>
-                      <LocaleLink className="action-link table-link" href={`/institutions/${funderId}`}>{funderName}</LocaleLink>
+                      <LocaleLink className="table-link" href={`/institutions/${funderId}`}>{funderName}</LocaleLink>
                       {idx < funders.length - 1 ? ', ' : ''}
                     </span>
                   ))}
@@ -410,47 +434,20 @@ export default async function WorkDetailPage(props: { params: Promise<{ locale: 
             {citationsTotal > 0 ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.citations')}</th>
-                <td className="field-value">{formatNumber(citationsTotal, locale)}</td>
+                <td>{formatNumber(citationsTotal, locale)}</td>
               </tr>
             ) : null}
             {referencesTotal > 0 ? (
               <tr>
                 <th scope="row">{t('works.detail.labels.references')}</th>
-                <td className="field-value">{formatNumber(referencesTotal, locale)}</td>
+                <td>{formatNumber(referencesTotal, locale)}</td>
               </tr>
             ) : null}
           </tbody>
         </table>
       </section>
 
-      <WorkSectionTabs
-        ariaLabel={t('works.detail.sections.navLabel')}
-        abstractLabel={t('works.detail.sections.abstract')}
-        citationsLabel={t('works.detail.sections.citedBy')}
-        referencesLabel={t('works.detail.sections.references')}
-        relatedLabel={t('works.detail.sections.related')}
-        filesLabel={t('works.detail.sections.files')}
-        abstract={(cleanedAbstract || workSubjects.length > 0) ? (
-          <>
-            {cleanedAbstract ? <p className="description">{cleanedAbstract}</p> : null}
-            <SubjectLinks subjects={workSubjects} />
-          </>
-        ) : null}
-        citations={(citationsTotal > 0 || citedBy.length > 0) ? (
-          <WorkCitationList workId={id} kind="citations" initialItems={citedBy} total={citationsTotal} />
-        ) : null}
-        references={(referencesTotal > 0 || refs.length > 0) ? (
-          <WorkCitationList workId={id} kind="references" initialItems={refs} total={referencesTotal} />
-        ) : null}
-        related={relatedWorks.length > 0 ? (
-          <WorkResultList items={relatedWorks} labels={listLabels} />
-        ) : null}
-        files={(
-          <div className="tools-actions">
-            <ClientActions workId={id} filename={exportFilename('work', work)} links={buildWorkAccessLinks(work)} listItem={toListItem(work)} />
-          </div>
-        )}
-      />
+      <SectionTabs ariaLabel={t('works.detail.sections.navLabel')} tabs={tabs} />
     </div>
   );
 }

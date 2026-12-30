@@ -31,7 +31,7 @@ export default function SubjectLinks({ subjects, filters }: Props) {
           <span key={`${term}-${idx}`}>
             <LocaleLink className="subject-link" rel="nofollow" href={buildSearchHref(term, filters)}>{term}</LocaleLink>
             {subject.note ? <span className="subject-count"> ({subject.note})</span> : null}
-            {idx < items.length - 1 ? ' · ' : ''}
+            {idx < items.length - 1 ? ' • ' : ''}
           </span>
         );
       })}

@@ -10,10 +10,7 @@ export default function LoadingSearchResults() {
         <span className="sr-only">{t('common.states.loadingWorks')}</span>
         <span aria-hidden="true" className="blinking-cursor">_</span>
       </h1>
-      <p className="temporary-message temporary-message-info" role="status" aria-live="polite">
-        <span className="sr-only">{t('common.states.loadingWorks')}</span>
-        <span aria-hidden="true">{t('common.states.loadingWorks')}</span>
-      </p>
+      <div className="empty-state" role="status"><p>{t('common.states.loadingWorks')}</p></div>
     </div>
   );
 }

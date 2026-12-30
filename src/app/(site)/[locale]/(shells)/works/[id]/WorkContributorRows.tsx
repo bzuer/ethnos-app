@@ -26,7 +26,7 @@ export default function WorkContributorRows({ groups, labels }: { groups: Contri
         return (
         <tr key={groupKey}>
           <th scope="row">{heading}</th>
-          <td className="field-value">
+          <td>
             {group.contributors.map((contributor: any, idx: number) => {
               const name = formatContributorName(contributor);
               const personId = contributor?.person_id ?? contributor?.id ?? null;
@@ -38,7 +38,7 @@ export default function WorkContributorRows({ groups, labels }: { groups: Contri
                   ? {
                     key: 'affiliation',
                     node: affiliation.id !== null && affiliation.id !== undefined
-                      ? <LocaleLink prefetch={false} className="action-link table-link" href={`/institutions/${affiliation.id}`}>{affiliation.name}</LocaleLink>
+                      ? <LocaleLink prefetch={false} className="table-link" href={`/institutions/${affiliation.id}`}>{affiliation.name}</LocaleLink>
                       : <span>{affiliation.name}</span>
                   }
                   : null,
@@ -47,9 +47,9 @@ export default function WorkContributorRows({ groups, labels }: { groups: Contri
               return (
                 <span key={`${groupKey}-${personId ?? idx}`}>
                   {personId !== null && personId !== undefined ? (
-                    <LocaleLink prefetch={false} className="action-link table-link" href={`/persons/${personId}`}>{name || labels.unknownName}</LocaleLink>
+                    <LocaleLink prefetch={false} className="table-link" href={`/persons/${personId}`}>{name || labels.unknownName}</LocaleLink>
                   ) : (
-                    <span className="field-value">{name || labels.unknownName}</span>
+                    <span>{name || labels.unknownName}</span>
                   )}
                   {notes.length ? ' (' : ''}
                   {notes.map((note, noteIdx) => (

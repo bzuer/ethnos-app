@@ -45,17 +45,15 @@ export default function ScrollTools() {
   };
 
   return (
-    <div className="scroll-tools" aria-hidden={!showTop && !showBottom}>
+    <div className="scroll-tools">
       {showTop ? (
         <button type="button" className="scroll-tool" onClick={onTop} aria-label={t('common.actions.scrollTop')}>
           <span aria-hidden="true">↑</span>
-          <span className="sr-only">{t('common.actions.scrollTop')}</span>
         </button>
       ) : null}
       {showBottom ? (
         <button type="button" className="scroll-tool" onClick={onBottom} aria-label={t('common.actions.scrollBottom')}>
           <span aria-hidden="true">↓</span>
-          <span className="sr-only">{t('common.actions.scrollBottom')}</span>
         </button>
       ) : null}
     </div>
