@@ -1,0 +1,20 @@
+<!-- @dsCard group="Forms" height=300 -->
+<style>body{display:block;min-height:0;padding:16px 24px;}</style>
+<form class="search-form" role="search">
+  <div class="search-input-container">
+    <input class="form-input" type="search" value="ritual" aria-label="Term" placeholder="Search works by title, author, or keyword...">
+    <div class="autocomplete-suggestions active" style="position:static;">
+      <div class="autocomplete-suggestion highlighted"><span class="suggestion-type suggestion-type-title">Title</span><span class="suggestion-text">Ritual and the moral order</span></div>
+      <div class="autocomplete-suggestion"><span class="suggestion-type suggestion-type-author">Author</span><span class="suggestion-text">Victor Turner</span></div>
+      <div class="autocomplete-suggestion"><span class="suggestion-type suggestion-type-venue">Journal</span><span class="suggestion-text">Journal of Ritual Studies</span></div>
+    </div>
+  </div>
+  <button type="submit" class="search-btn">Search</button>
+</form>
+<fieldset class="figure-plate">
+  <legend class="form-label">Filters</legend>
+  <div class="search-filters">
+    <div class="filter-label"><label class="form-label">Year from</label><input class="form-input" value="1990"></div>
+    <div class="filter-label"><label class="form-label">Year to</label><input class="form-input" placeholder="2025"></div>
+  </div>
+</fieldset>

@@ -1,0 +1,186 @@
+{
+  "manifestVersion": 3,
+  "name": "Ethnos",
+  "namespace": "Ethnos",
+  "files": [
+    "assets/Images/README.md",
+    "assets/Logos/README.md",
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/DataTable/README.md",
+    "components/DocArticle/README.md",
+    "components/EmptyState/README.md",
+    "components/FilterChips/README.md",
+    "components/FloatingTools/README.md",
+    "components/Footer/README.md",
+    "components/Header/README.md",
+    "components/Notification/README.md",
+    "components/Pagination/README.md",
+    "components/SearchForm/README.md",
+    "components/SectionTabs/README.md",
+    "components/WorkResultItem/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Badge",
+      "group": "Records",
+      "summary": "Small uppercase status labels, radius-badge, 12px/700 mono."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Square, ruled, uppercase buttons; colour arrives only on hover."
+    },
+    {
+      "name": "DataTable",
+      "group": "Records",
+      "summary": "The record table every detail page opens with, and the list table of the home page and catalogues."
+    },
+    {
+      "name": "DocArticle",
+      "group": "Documentation",
+      "summary": "Long-form documentation rendered from repository Markdown through the typed AST parser."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "Ruled boxes for empty results and side information."
+    },
+    {
+      "name": "FilterChips",
+      "group": "Forms",
+      "summary": "Active search filters as removable key-value chips."
+    },
+    {
+      "name": "FloatingTools",
+      "group": "Chrome",
+      "summary": "Fixed bottom-right stack of grid-cell buttons: scroll to top, scroll to end and the locale switcher."
+    },
+    {
+      "name": "Footer",
+      "group": "Chrome",
+      "summary": "The page footer: one justified run of uppercase sources and links separated by bullets, under a border-gray rule."
+    },
+    {
+      "name": "Header",
+      "group": "Chrome",
+      "summary": "The global header: the ETHNOS_APP wordmark over a bullet-separated breadcrumb navigation, closed by a border-gray rule."
+    },
+    {
+      "name": "Notification",
+      "group": "Feedback",
+      "summary": "A transient top-right message created by showNotification(message, kind, durationMs)."
+    },
+    {
+      "name": "Pagination",
+      "group": "Chrome",
+      "summary": "Previous / page / Next navigation between a rule above and the end of the list."
+    },
+    {
+      "name": "SearchForm",
+      "group": "Forms",
+      "summary": "The search bar: one input welded to a Search button, with autocomplete, plus ruled fieldsets for filters."
+    },
+    {
+      "name": "SectionTabs",
+      "group": "Chrome",
+      "summary": "Tabs set as section headings: every detail page renders its data table, then one SectionTabs."
+    },
+    {
+      "name": "WorkResultItem",
+      "group": "Records",
+      "summary": "One work in a result list: every search result is a work."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "order": [
+        "android-chrome-512x512.png",
+        "apple-touch-icon.png",
+        "favicon-32x32.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/android-chrome-512x512.png",
+          "id": "4ca4c9f6355b3bd93baf6a738aa439f0"
+        },
+        {
+          "path": "assets/Logos/apple-touch-icon.png",
+          "id": "fde36d3dc9da7724b40c22e42240d9c9"
+        },
+        {
+          "path": "assets/Logos/favicon-32x32.png",
+          "id": "05ef08826406bf30232bb7bdb821397f"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "tile": "l",
+      "order": [
+        "og-default.png",
+        "desktop-library.png",
+        "mobile-search.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Images/og-default.png",
+          "id": "26f78cbe02793fda7a8bd8b6d73eda62"
+        },
+        {
+          "path": "assets/Images/desktop-library.png",
+          "id": "db5fbb1c20f7fc0e312b1b74b8f9df20"
+        },
+        {
+          "path": "assets/Images/mobile-search.png",
+          "id": "b25f1d93e9f0d633de9ead129d4bbffc"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Images/desktop-library.png": {
+        "store": "blob",
+        "id": "db5fbb1c20f7fc0e312b1b74b8f9df20",
+        "bytes": 255826,
+        "type": "image/png"
+      },
+      "assets/Images/mobile-search.png": {
+        "store": "blob",
+        "id": "b25f1d93e9f0d633de9ead129d4bbffc",
+        "bytes": 128809,
+        "type": "image/png"
+      },
+      "assets/Images/og-default.png": {
+        "store": "blob",
+        "id": "26f78cbe02793fda7a8bd8b6d73eda62",
+        "bytes": 161143,
+        "type": "image/png"
+      },
+      "assets/Logos/android-chrome-512x512.png": {
+        "store": "blob",
+        "id": "4ca4c9f6355b3bd93baf6a738aa439f0",
+        "bytes": 18629,
+        "type": "image/png"
+      },
+      "assets/Logos/apple-touch-icon.png": {
+        "store": "blob",
+        "id": "fde36d3dc9da7724b40c22e42240d9c9",
+        "bytes": 5282,
+        "type": "image/png"
+      },
+      "assets/Logos/favicon-32x32.png": {
+        "store": "blob",
+        "id": "05ef08826406bf30232bb7bdb821397f",
+        "bytes": 852,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 570541
+  }
+}
