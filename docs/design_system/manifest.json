@@ -47,7 +47,7 @@
     {
       "name": "EmptyState",
       "group": "Feedback",
-      "summary": "Ruled boxes for empty results and side information."
+      "summary": "The ruled box a list or page shows when it has nothing else to show."
     },
     {
       "name": "FilterChips",

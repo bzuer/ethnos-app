@@ -1,5 +1,5 @@
 # EmptyState
 
-Ruled boxes for empty results and side information.
+The ruled box a list or page shows when it has nothing else to show.
 
-`.empty-state` is a full-width `border-gray` box with `spacing-xl` x `spacing-md` padding on `bg-light`, left-aligned. `.info-box` pads `spacing-md`; its `.info-list` drops bullets. A failed list fetch renders an empty tab, not an error. The consumer supplies the localized sentence; state facts, do not apologise.
+`.empty-state` is a full-width `border-gray` box on `bg-light`, `spacing-xl` x `spacing-md` padding, 13px/1.5 text; its paragraphs stack `spacing-sm` apart. It stands where the list would be: loading for the first time, failed to load, holding nothing, waiting for a query, or the site offline for maintenance. A list that reloads keeps its rows under `aria-busy` instead. The consumer supplies the localized sentences; state facts, do not apologise.

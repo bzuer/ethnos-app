@@ -65,16 +65,25 @@ docs/api_doc/                       Changes requested from the API, while any is
 docs/data_doc/                      Corpus documentation (rendered at /docs/corpus)
 docs/~data_doc/                     Corpus chapter drafts (not rendered)
 docs/concepts/                      Visual references (not rendered)
+docs/design_system/                 Design system: the visual contract (not rendered)
 ```
 
 ## Conventions
 
-- All source in English; user-facing strings only in `messages/*.json`, identical in structure across the three files. Counts use ICU plurals (`{count, plural, one {# work} other {# works}}`) and numbers are formatted for the page locale with `formatNumber(value, locale)`.
+- All source in English; user-facing strings only in `messages/*.json`, identical in structure across the three files. Counts use ICU plurals (`{count, plural, one {# work} other {# works}}`) and numbers are formatted for the page locale with `formatNumber(value, locale)`. Strings are terse and impersonal: no first person, no "please", no exclamation marks; Portuguese addresses the reader as *você*, Spanish as *tú*, in the interface and the legal texts alike.
 - No comments in code or config. No inline CSS or JS; use the classes of `public/css/styles.css`.
 - **One name.** The project is *Ethnos Bibliography* (`SITE_NAME`: title template, metadata publisher, JSON-LD `Organization` and `WebSite`), *Ethnos* in running text, feminine in Portuguese (*a Ethnos*, *na Ethnos Bibliography*). The producer is named only where needed: once in the footer (`MIT, © Bruno Cruz – PPGAS/MN – UFRJ`, from `PRODUCER_NAME` and `PRODUCER_AFFILIATION`, the name linking out to `PRODUCER_PAGE`, `https://cruz.rio.br`) and as the copyright holder of `LICENSE`. The legal texts call them *its producer* (*seu produtor*, *su productor*), the controller in the privacy notice, and the about page *one person*, without a name. An address is always an email address, never a postal one. `SITE_WORDMARK` (`ETHNOS_APP`) is the visual mark of the header and the footer, not a name. The footer's version is `package.json`'s (`layout.footer.frontendVersion` takes it as `{version}`).
 - 2 spaces, semicolons, single quotes; PascalCase components, camelCase props and variables.
 - Conventional Commits (`feat:`, `fix:`, `perf:`, `docs:`, `chore:`), short, imperative, English.
 - `npm run lint` and `tsc` stay clean.
+
+## Design
+
+`docs/design_system/` defines how every page looks: `README.md` holds the rules (records, not interface; rules, not boxes; blue means go, open, link or add, red means remove or error, yellow means open access; monospace first; no icons), `tokens.json` the tokens and `components/*/README.md` one page per component. It is the export of the user's *Ethnos* Design System artifact on claude.ai, so a change to it is published to the artifact too; `tokens.css`, `api/` and `manifest.json` are generated there and are edited here only to keep the export identical.
+
+- `public/css/styles.css` declares exactly the tokens of `tokens.json`, under the same names, and follows the system's order: tokens, base, typography, chrome, records, forms, actions, feedback, documentation, utilities, then one mobile block. Each selector is declared once. `components/bundle.css` is the stylesheet without its two custom-property blocks and is regenerated with it; a change to a component's markup or behaviour updates its README and preview in the same commit.
+- One form per component. Paged lists use `Pagination` (both directions `btn-positive`; an unavailable side is a disabled button). `WorkResultItem` resolves its labels from `common`, and `WorkResultList` takes only an `emptyLabel`. Data cells take no class and their links are `.table-link`; a table followed by its call to action sits in `.table-block`. Boxed buttons carry no outer margin: their group spaces them. A link with no class is primary blue.
+- States. A list that is loading for the first time, failed, holds nothing or waits for a query shows one `.empty-state` in its place; a list that reloads keeps its rows under `aria-busy`. `showNotification` only reports the result of an action. `MainNavigation` marks the header link of the page in view with `aria-current="page"`.
 
 ## Search domain rule
 
@@ -128,7 +137,7 @@ The contract is the live OpenAPI spec, `http://127.0.0.1:1211/docs.json` (Swagge
 ## i18n
 
 - `en` is unprefixed; `pt` and `es` live under `/pt`, `/es`. `src/proxy.ts` (not next-intl's middleware): `/en/…` → 308 to the unprefixed URL; an unprefixed GET whose `NEXT_LOCALE` cookie (first) or Accept-Language (fallback) resolves to pt/es → 307 to the prefixed URL (`private, no-store`); everything else is rewritten to `/{locale}/…`. `LocaleSwitcher` is the only writer of `NEXT_LOCALE`.
-- `LocaleLink` never passes `locale` to next-intl's `Link` and does not prefetch. The four header links carry `warm`: they prefetch once, on the first real input event, so chrome navigation is instant for people and costs nothing for scripted clients.
+- `LocaleLink` never passes `locale` to next-intl's `Link` and does not prefetch. The four header links (`MainNavigation`) carry `warm`: they prefetch once, on the first real input event, so chrome navigation is instant for people and costs nothing for scripted clients.
 - Every page's metadata comes from `buildPageMetadata` / `fitPageTitle` / `composeDescription` and localized `metadata.*` keys; titles carry no brand suffix (the template adds it) and static descriptions are 120–160 characters in all three locales.
 - New crawler-facing paths go into `shouldBypassIntl` (`src/proxy.ts`).
 
